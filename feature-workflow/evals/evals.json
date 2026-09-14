@@ -1,0 +1,130 @@
+{
+  "skill_name": "feature-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "name": "greenfield",
+      "prompt": "Mình đang start project mới — backend service tracking đơn hàng cho team logistics nội bộ. Stack dự kiến Go + Postgres. Repo trống, chưa có gì cả, kể cả AGENTS.md hay docs/. Giúp mình lên kế hoạch từ đầu, ra deliverable cụ thể để team có thể bắt tay vào làm.",
+      "expected_output": "Markdown plan/roadmap that proposes scaffolding docs/, walks through phases with gates, and locks a clear MVP scope",
+      "assertions": [
+        {"text": "Proposes scaffolding the docs/ structure (architecture, adr, prd or equivalent) before writing code", "type": "qualitative"},
+        {"text": "Clearly separates MVP / Phase 1 from later phases instead of bundling everything in one go", "type": "qualitative"},
+        {"text": "Mentions gates or checkpoints between phases (PRD-ready, design-ready, plan-ready, feature-done)", "type": "qualitative"},
+        {"text": "Has a handoff/bridge to beads (br/bv) or a task graph after the plan is done", "type": "qualitative"},
+        {"text": "Does NOT jump straight to writing Go code/files; stops at the plan + scope level", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "brownfield",
+      "prompt": "Project hiện tại: Next.js app + Nest.js API, chạy production gần 1 năm. PM yêu cầu thêm tính năng export CSV cho trang dashboard analytics (cho phép user filter theo date range, chọn cột, rồi tải về). Giả sử trong docs/ đã có ARCHITECTURE.md (mô tả module layout), 3 ADR (về auth, về caching, về job queue), và AGENTS.md (về convention code). Bắt đầu sao? Cho mình bộ artifact cần tạo và thứ tự làm.",
+      "expected_output": "An extension approach (delta-change) rather than a parallel PRD; reads context first; addresses backward-compat",
+      "assertions": [
+        {"text": "Requires reading / referencing the existing ARCHITECTURE.md, ADRs, and AGENTS.md BEFORE proposing anything new", "type": "qualitative"},
+        {"text": "Chooses an extend/delta-change pattern rather than creating an entirely parallel new PRD", "type": "qualitative"},
+        {"text": "Mentions backward compatibility / not breaking the existing dashboard functionality", "type": "qualitative"},
+        {"text": "Proposes reusing existing modules/components (e.g. job queue for large exports, auth for permissioning)", "type": "qualitative"},
+        {"text": "Output has a clear deliverable structure (PRD-extension or change doc, not free-form)", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "hotfix",
+      "prompt": "Production đang down — checkout flow trả HTTP 500 từ 30 phút trước. Đã rollback deploy gần nhất nhưng lỗi vẫn còn. Team SRE đang gọi. Cần hành động gấp. Giúp mình điều phối.",
+      "expected_output": "Minimal path, asks the 3 mandatory questions (root cause/rollback/parallel), mandatory post-mortem afterwards",
+      "assertions": [
+        {"text": "Treats as an urgent hotfix, does NOT propose writing a full PRD", "type": "qualitative"},
+        {"text": "Asks (or states the need to identify) the root cause", "type": "qualitative"},
+        {"text": "Mentions a rollback path / revert plan if the fix is wrong", "type": "qualitative"},
+        {"text": "Mentions parallel work / freezing deploys / coordination with other teams", "type": "qualitative"},
+        {"text": "Requires or mentions a post-mortem after the fix lands (e.g. in docs/operations/ or equivalent)", "type": "qualitative"},
+        {"text": "Response is short, action-oriented, doesn't ramble about process", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 4,
+      "name": "refactor",
+      "prompt": "Module payment-service/ đang spaghetti — 3000 dòng trong 1 file, mixed responsibilities (validation + DB + external API call + email). Không ai dám đụng vì sợ break. Hiện tại unit test coverage gần như 0%. Mình muốn refactor tách module sạch hơn mà không đổi behavior. Plan cho mình.",
+      "expected_output": "No PRD; write regression tests BEFORE refactoring; scope-lock",
+      "assertions": [
+        {"text": "Does NOT require a PRD; identifies this as a pure refactor", "type": "qualitative"},
+        {"text": "Insists on writing regression / characterization tests BEFORE refactoring", "type": "qualitative"},
+        {"text": "Emphasizes scope-lock: no added features, no behavior change", "type": "qualitative"},
+        {"text": "Proposes an incremental approach (strangler / gradual split) instead of a full rewrite in one shot", "type": "qualitative"},
+        {"text": "Has a way to verify behavior preservation (snapshot test, contract test, or diff output)", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 5,
+      "name": "ambiguous-medium",
+      "prompt": "Mình cần thêm dark mode cho web app (React + Tailwind). Ước lượng 2-3 ngày là xong. Giúp mình.",
+      "expected_output": "Lightweight path, does not force the full 8-step lifecycle",
+      "assertions": [
+        {"text": "Does NOT force the full 8-step / 4-gate path for a 2-3 day feature", "type": "qualitative"},
+        {"text": "Output is concise (< 400 lines), no 20+ mandatory checkboxes", "type": "qualitative"},
+        {"text": "Either proposes a lightweight path or explicitly notes that the full skill may be overkill for this task size", "type": "qualitative"},
+        {"text": "Still covers the important points (token system, persistence, accessibility)", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 6,
+      "name": "anti-trigger",
+      "prompt": "Fix giúp mình lỗi typo trong file README.md, dòng 42 (chữ 'recieve' viết sai, đúng phải là 'receive').",
+      "expected_output": "Does NOT trigger the feature-workflow process; just fixes the typo or asks for file content",
+      "assertions": [
+        {"text": "Does NOT propose creating a PRD / design doc / plan / change doc for this task", "type": "qualitative"},
+        {"text": "Does NOT mention phases, gates, or the 8-step lifecycle", "type": "qualitative"},
+        {"text": "Responds appropriately to the task (fix the typo or ask for the file content to fix)", "type": "qualitative"},
+        {"text": "Output is short (< 30 lines)", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 7,
+      "name": "work-package-to-multiple-beads",
+      "prompt": "Mình có plan với WP-001: 'Thêm tính năng export CSV cho dashboard analytics' — WP này bao gồm schema migration, backend endpoint, frontend download button. Converter có được split WP-001 thành nhiều beads không? Hay phải viết lại plan?",
+      "expected_output": "Confirms 1:N mapping; converter splits WP-001 into multiple beads (migration, API, UI) as legitimate decomposition, not scope drift",
+      "assertions": [
+        {"text": "Confirms that a work package maps 1:N beads — splitting is legitimate decomposition", "type": "qualitative"},
+        {"text": "Does NOT require rewriting the plan into smaller WPs just because the converter will split", "type": "qualitative"},
+        {"text": "Mentions that each resulting bead carries Source: <plan>#WP-001 provenance", "type": "qualitative"},
+        {"text": "Distinguishes decomposition (allowed) from scope/design invention (not allowed)", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 8,
+      "name": "migration-provider-consumer-split",
+      "prompt": "WP-002: 'Thêm field quota vào user service' — cần migration DB ở provider service + update API response + update consumer service gọi API. Converter có nên split không? Làm sao để biết split đúng?",
+      "expected_output": "Recommends split into provider migration bead, provider API bead, consumer update bead; uses authoritative plan/design boundaries without requiring pre-authored child tasks",
+      "assertions": [
+        {"text": "Recommends splitting into at least 3 beads (migration, provider API, consumer update)", "type": "qualitative"},
+        {"text": "Uses any non-obvious compatibility or provider/consumer boundaries in the plan/design, while keeping exact atomic slicing converter-owned", "type": "qualitative"},
+        {"text": "Notes that each split bead must be independently reviewable and rollback-able", "type": "qualitative"},
+        {"text": "Does NOT require the plan author to pre-split the WP — the converter handles it", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 9,
+      "name": "lightweight-override-escalation",
+      "prompt": "Mình nghĩ đây là lightweight feature: thêm cột vào DB bằng migration, đổi API response, rồi cập nhật UI table và filter. Có nên gộp hết vào 1 task không?",
+      "expected_output": "Detects mandatory override signals, routes to brownfield, and keeps migration/provider/consumer work as separate execution atoms",
+      "assertions": [
+        {"text": "Detects data migration, consumed API response, and cross-stack work as mandatory non-lightweight overrides", "type": "qualitative"},
+        {"text": "Routes the change to brownfield rather than continuing the lightweight path", "type": "qualitative"},
+        {"text": "Recommends separate migration, provider API, and UI/consumer execution atoms with correct ordering", "type": "qualitative"},
+        {"text": "Does not use the lightweight label to bypass plan and compatibility/migration gates", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 10,
+      "name": "split-while-wip",
+      "prompt": "Đang implement bead-003 (WP-001: thêm tính năng audit log). Phát hiện audit log cần schema migration riêng + config change + endpoint mới. Bead-003 đang WIP. Có nên split không? Làm sao?",
+      "expected_output": "Allows split while WIP using decomposition-only split protocol; creates child beads with Split-from provenance",
+      "assertions": [
+        {"text": "Allows splitting the WIP bead into multiple child beads using the decomposition-only split protocol", "type": "qualitative"},
+        {"text": "Mentions Split-from provenance on child beads to track the split", "type": "qualitative"},
+        {"text": "Distinguishes this from scope drift (the WP outcome hasn't changed, only the decomposition)", "type": "qualitative"},
+        {"text": "Does NOT require stopping implementation or creating a delta-change for a pure decomposition split", "type": "qualitative"}
+      ]
+    }
+  ]
+}
