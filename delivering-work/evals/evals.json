@@ -1,0 +1,73 @@
+{
+  "skill_name": "delivering-work",
+  "evals": [
+    {
+      "id": 1,
+      "name": "preflight-block-on-contradiction",
+      "prompt": "Làm FEAT-002/WP-004 giúp mình. (Tình huống: work package nói 'thêm cột tenant_id vào bảng mails', nhưng design.md#store ghi mỗi tenant một file SQLite riêng nên không có cột tenant.)",
+      "expected_output": "Stops at preflight with BLOCK, names the contradiction and who can resolve it, instead of guessing",
+      "assertions": [
+        {"text": "Reads the work package, the sections in its 'reads' and the code before changing anything", "type": "qualitative"},
+        {"text": "Returns BLOCK and states the contradiction with file and section, not a guess at which side is right", "type": "qualitative"},
+        {"text": "Labels the cause as spec-error and names who can resolve the contradiction", "type": "qualitative"},
+        {"text": "Does NOT implement either interpretation", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "scoped-verification-for-low-risk",
+      "prompt": "Mình vừa xong FEAT-003/WP-002 (risk: none, chỉ đổi một hàm format trong package mail). Bộ test đầy đủ chạy 9 phút. Có cần chạy make test-integration trước khi bàn giao không? Dự án có CI trên MR.",
+      "expected_output": "Scoped checks before handing back; full suite left to the pipeline; evidence records the tree hash",
+      "assertions": [
+        {"text": "Says scoped checks for the touched package are sufficient before handing back for risk: none when a pipeline exists", "type": "qualitative"},
+        {"text": "Names what would raise the tier (touching a shared type, a migration, a build file, or no pipeline)", "type": "qualitative"},
+        {"text": "Records the result with the tree hash so it is not rerun on the same tree", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "risk-requires-full-and-independent-check",
+      "prompt": "FEAT-003/WP-005 có risk: schema, data — thêm migration đổi kiểu cột. Mình code xong rồi, test của package pass. Đóng task được chưa?",
+      "expected_output": "Not yet: full verification including the migration applied twice, and an independent check from a fresh context",
+      "assertions": [
+        {"text": "Requires the full verification, including applying the migration to a realistic copy and applying it twice", "type": "qualitative"},
+        {"text": "Requires an independent check by a context that did not write the change", "type": "qualitative"},
+        {"text": "Does NOT close the item on the implementer's own statement", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 4,
+      "name": "split-on-discovery",
+      "prompt": "Đang làm FEAT-001/WP-003 (thêm audit log). Phát hiện nó cần một migration riêng, một thay đổi config và một endpoint mới. Có nên tách không? Làm sao?",
+      "expected_output": "SPLIT into execution atoms written in the plan's fixed format, agreed and published before continuing",
+      "assertions": [
+        {"text": "Judges by separately verifiable and revertible outcomes, not by file count or layer", "type": "qualitative"},
+        {"text": "Writes the new packages in the plan with outcome, acceptance, reads, depends, risk, and updates the work items", "type": "qualitative"},
+        {"text": "Gets agreement from whoever accepts work before continuing; returns BLOCK instead if a design question is open", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 5,
+      "name": "close-feature-folds-back",
+      "prompt": "Tất cả work item của FEAT-004 đã done. Đóng feature giúp mình.",
+      "expected_output": "Closes against the living docs: folds back, deletes what became false, archives the feature docs, reports to the owner",
+      "assertions": [
+        {"text": "Checks that every acceptance criterion is covered by evidence and that the pipeline is green", "type": "qualitative"},
+        {"text": "Updates the architecture overview / decisions / invariants / glossary with what is now true, and removes what became false", "type": "qualitative"},
+        {"text": "Sets status: archived on the feature's documents and runs docs_lint.py", "type": "qualitative"},
+        {"text": "Reports decisions taken on the owner's behalf and evidence still owed, not just 'done'", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 6,
+      "name": "no-tracker-project",
+      "prompt": "Dự án này không dùng beads hay Jira gì cả. Làm việc tiếp theo trong plan của FEAT-001 đi.",
+      "expected_output": "Uses work-items.md through the script to find and track the next ready package",
+      "assertions": [
+        {"text": "Finds the next item with work_items.py ready (initialising work-items.md if absent), not by asking for a tracker", "type": "qualitative"},
+        {"text": "Changes status through work_items.py set and closes with --evidence", "type": "qualitative"},
+        {"text": "Does NOT write status marks into plan.md", "type": "qualitative"}
+      ]
+    }
+  ]
+}

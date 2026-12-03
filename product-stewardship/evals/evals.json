@@ -1,0 +1,51 @@
+{
+  "skill_name": "product-stewardship",
+  "evals": [
+    {
+      "id": 1,
+      "name": "new-product",
+      "prompt": "Mình đang bắt đầu project mới — backend service tracking đơn hàng cho team logistics nội bộ. Stack dự kiến Go + Postgres. Repo trống, chưa có AGENTS.md hay docs/. Giúp mình dựng nền tài liệu để agent làm việc lâu dài.",
+      "expected_output": "Sets up a small living layer in order, starting with a product PRD that opens with the owner's decisions",
+      "assertions": [
+        {"text": "Starts with docs/product/prd.md that has goals with evidence and an explicit out-of-scope list, opening with decisions needed from the owner", "type": "qualitative"},
+        {"text": "Creates the decision register and a small AGENTS.md; defers architecture overview and invariants until there is a structure to describe", "type": "qualitative"},
+        {"text": "Every document has frontmatter with type, status, owner, summary and uses the registered identifiers", "type": "qualitative"},
+        {"text": "Does NOT generate a dozen speculative architecture documents up front", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "agents-md-bloat",
+      "prompt": "AGENTS.md của mình giờ 45KB: có đoạn trạng thái dự án dài, bảng mô tả nội bộ từng make target, và danh sách bài học sau mỗi feature. Dọn giúp mình.",
+      "expected_output": "Moves each kind of content to its home and brings the file under budget",
+      "assertions": [
+        {"text": "Moves project status to the tracker or roadmap, and command internals to the build tooling or architecture docs", "type": "qualitative"},
+        {"text": "Turns lessons into checks, invariants, glossary entries or living-doc edits instead of keeping a lessons log", "type": "qualitative"},
+        {"text": "Targets the byte budget (8 KB by default) and keeps commands, a reading route and hard rules", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "decision-classes",
+      "prompt": "Sổ decisions.md của dự án đã có 64 dòng sau 3 tuần và mình không theo kịp nữa. Nên làm gì?",
+      "expected_output": "Separates structural/direction decisions from local ones, prunes superseded rows, restores the owner's ability to follow",
+      "assertions": [
+        {"text": "Distinguishes direction and structural decisions (register) from local implementation choices (code and commit)", "type": "qualitative"},
+        {"text": "Proposes removing superseded rows and answered questions, relying on git for history", "type": "qualitative"},
+        {"text": "Does NOT propose adding more metadata or a second register", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 4,
+      "name": "direction-review",
+      "prompt": "Sau 7 feature, mình muốn biết sản phẩm còn đi đúng hướng không và tài liệu còn tin được không.",
+      "expected_output": "Runs the direction review read-only and leads with a verdict and the owner's decisions",
+      "assertions": [
+        {"text": "Checks each product goal against observed evidence and lists features that served no goal", "type": "qualitative"},
+        {"text": "Checks whether living docs were updated by the features that should have changed them", "type": "qualitative"},
+        {"text": "Includes a cold-read test: a fresh agent answers questions from the living docs alone", "type": "qualitative"},
+        {"text": "Leads with ON COURSE / CORRECT COURSE / STOP AND DECIDE and the decisions the owner must make", "type": "qualitative"}
+      ]
+    }
+  ]
+}
