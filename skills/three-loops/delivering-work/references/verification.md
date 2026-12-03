@@ -55,6 +55,11 @@ git rev-parse HEAD^{tree}
 - A cleanup pass that changes no behaviour gets scoped checks, not a second full run.
 - Do not block on the pipeline. Start the next ready item while it runs; return only
   if it fails.
+- Another item integrated before yours changes the tree yours merges into. With an
+  integration pipeline, rerun nothing for that. A conflict resolved by hand is a fix
+  after review. With no pipeline, the merged tree has no recorded result: run the full
+  verification on it once and record that tree. Bring the branch up to date before the
+  verification you hand back, so this is rare.
 
 ## When a check fails
 

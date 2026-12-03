@@ -53,6 +53,10 @@ Check substance, not the presence of sections. A section that says nothing fails
 - Is each `risk` label right? Read the code the package touches; a package that
   changes a schema and says `risk: none` is the finding that matters most.
 - Do the `reads` point at sections that exist and that actually bind the package?
+- Is a `depends` missing? Packages with none between them may be built at the same
+  time. Look for one that needs another's result, or that changes a contract, schema
+  or migration sequence another builds or tests against. Touching the same files is
+  not a dependency.
 - Is anything still undecided hiding in a package?
 
 ## Verdict

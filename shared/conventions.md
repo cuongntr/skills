@@ -161,7 +161,8 @@ Write each package in `plan.md` with these exact field names, so tools can read 
 - `acceptance`: `AC` ids, or one concrete check when the feature has no AC list.
 - `reads`: what the implementer must open besides the code. Sections, not whole files.
 - `depends`: `WP` ids, or `none`. This is the only place dependencies are written;
-  the tracker's links, if it has them, are generated from it.
+  the tracker's links, if it has them, are generated from it. Packages with no
+  dependency between them may be built at the same time.
 - `risk`: `none`, or any of `schema`, `data`, `contract`, `auth`, `integration`,
   `irreversible`. It sets how much verification and review the package gets.
 

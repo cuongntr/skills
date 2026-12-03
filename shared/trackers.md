@@ -80,6 +80,11 @@ python3 scripts/work_items.py set    docs/features/FEAT-001-x/plan.md WP-001 don
         --evidence "commit 4f2a9c1; scoped: cargo test -p mail pass; AC-001 pass"
 ```
 
+When more than one implementer works at a time, whoever hands out the items is the
+only one to run `set`, in the checkout of the branch everyone integrates into, and
+sets `doing` when handing an item out. A status written on a side branch reserves
+nothing: the others do not see it until it merges.
+
 ## beads (`br`)
 
 ```
@@ -95,12 +100,15 @@ br dep add <wp-003-id> <wp-001-id>
 
 br list --title-contains "FEAT-012/WP-003" --json     # find by key
 br ready -l feature:FEAT-012 --json                    # ready, by br's own links
-br update <id> -s in_progress                          # doing
+br update <id> --claim --actor <your-name>             # doing; refused when another actor holds it
 br update <id> --add-label review                      # review (status stays in_progress)
 br update <id> -s blocked                              # blocked; say why in a comment
 br comments add <id> "<evidence block>"                # evidence
 br close <id> -r "<one line: commit, what was verified>"
 ```
+
+Without `--actor`, every agent run by one OS user is the same actor and the claim
+refuses nothing. `-s in_progress` never refuses.
 
 Flags differ between `br` versions and between `br` and `bd`; confirm with
 `<tool> <command> --help` once per project and note any difference in `AGENTS.md`.

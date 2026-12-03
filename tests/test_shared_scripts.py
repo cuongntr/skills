@@ -258,6 +258,15 @@ class WorkItemTests(unittest.TestCase):
         rep = self.r.lint()[1]
         self.assertEqual((rep["errors"], rep["warnings"]), (0, 0), rep["items"])
 
+    def test_an_item_in_progress_cannot_be_taken_again(self):
+        run(ITEMS, "init", self.r.plan)
+        self.assertEqual(run(ITEMS, "set", self.r.plan, "WP-001", "doing")[0], 0)
+        self.assertIn("nothing ready", run(ITEMS, "ready", self.r.plan)[1])
+        code, out = run(ITEMS, "set", self.r.plan, "WP-001", "doing")
+        self.assertNotEqual(code, 0)
+        self.assertIn("already doing", out)
+        self.assertEqual(run(ITEMS, "set", self.r.plan, "WP-001", "review")[0], 0)
+
     def test_ready_from_an_external_tracker(self):
         self.r.write("st.json", json.dumps({"FEAT-001/WP-001": "done", "WP-002": "done"}))
         out = run(ITEMS, "ready", self.r.plan, "--status-json", os.path.join(self.r.root, "st.json"))[1]

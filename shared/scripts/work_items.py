@@ -311,6 +311,8 @@ def main():
         if args.status == "done" and not evidence:
             fail("closing a package needs --evidence (commit and what was verified)")
         cur = rows.get(args.wp, ["todo", ""])
+        if args.status == "doing" and cur[0] == "doing":
+            fail(f"{args.wp} is already doing: someone has it. Take another item.")
         ev = cur[1] if evidence is None else evidence
         rows[args.wp] = [args.status, ev]
         write_state(args.plan, feature, wps, rows, header)
