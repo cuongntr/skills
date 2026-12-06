@@ -10,6 +10,8 @@ Checks:
     and `name` equals its folder name; names are unique across the repo
   - frontmatter parses as YAML (with PyYAML when installed, as the installers do;
     otherwise a stricter-than-needed stand-in that flags unquoted ": " in a value)
+  - a skill in an unshipped bucket is hidden from the `skills` installer
+    (`metadata:` / `  internal: true` in its frontmatter), and a shipped one is not
   - the promoted skills (every skill in a shipped bucket)
     are exactly the `skills` listed in .claude-plugin/plugin.json
   - README.md links every promoted skill's folder
@@ -64,10 +66,25 @@ def parse_frontmatter(text):
         quoted = len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'"
         if quoted:
             value = value[1:-1]
-        elif ": " in value or value.endswith(":") or value[:1] in "&*!|>%@`[{":
+        elif ": " in value or value.endswith(":") or (value and value[0] in "&*!|>%@`[{"):
             return None, f"`{key}` needs quoting (contains ': ' or starts with a YAML indicator)"
         data[key.strip()] = value
     return data, None
+
+
+def is_internal(text):
+    """True when the frontmatter sets metadata.internal, which hides the skill from `npx skills`.
+
+    Reads the block form only (`metadata:` then an indented `internal: true`), the form
+    the installer documents; "true" and "1", quoted or not, count as set.
+    """
+    match = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", text, re.S)
+    if not match:
+        return False
+    meta = re.search(r"^metadata:[ \t]*\r?\n((?:[ \t]+.*(?:\r?\n|$))+)", match.group(1), re.M)
+    if not meta:
+        return False
+    return re.search(r"^[ \t]+internal:[ \t]*[\"']?(true|1)[\"']?[ \t]*$", meta.group(1), re.M) is not None
 
 
 def main():
@@ -79,7 +96,8 @@ def main():
     for rel in skill_dirs():
         path = os.path.join(ROOT, rel, "SKILL.md")
         with open(path, encoding="utf-8") as fh:
-            data, error = parse_frontmatter(fh.read())
+            text = fh.read()
+        data, error = parse_frontmatter(text)
         if error:
             failures.append(f"{rel}/SKILL.md: {error}")
             continue
@@ -97,8 +115,13 @@ def main():
             failures.append(f"{rel}: a skill must sit at skills/<bucket>/<skill>/, bucket one of {', '.join(by_bucket)}")
             continue
         by_bucket[parts[1]].append(parts[2])
+        internal = is_internal(text)
         if parts[1] in SHIPPED_BUCKETS:
             promoted.append(rel)
+            if internal:
+                failures.append(f"{rel}/SKILL.md: shipped skill sets metadata.internal, so `npx skills` hides it")
+        elif not internal:
+            failures.append(f"{rel}/SKILL.md: skill in {parts[1]}/ must set `metadata:` / `  internal: true` so `npx skills` hides it")
 
     for bucket, skills in by_bucket.items():
         readme_path = os.path.join(ROOT, "skills", bucket, "README.md")

@@ -2,6 +2,8 @@
 name: converting-plan-to-beads
 description: "Converts an execution plan into a Beads task graph using the br or bd CLI. Creates hierarchical, dependency-aware bead structure where each leaf bead is self-contained for AI implementation. Use after plan is reviewed and ready for bead conversion."
 argument-hint: "Path to the execution plan, or additional scope hints"
+metadata:
+  internal: true
 ---
 
 # Converting Plan to Beads — Task Graph Generation

@@ -2,6 +2,8 @@
 name: reviewing-plan
 description: "Reviews and directly improves execution plans for bead-conversion readiness. Edits the plan in place for high-confidence blocker/important fixes, leaves optional or uncertain changes for the user. Use when a plan needs critical review, sequencing cleanup, risk reduction, or multi-pass refinement."
 argument-hint: "Path to the execution plan to review and improve"
+metadata:
+  internal: true
 ---
 
 # Reviewing Plan — Direct Plan Improvement

@@ -2,6 +2,8 @@
 name: implementing-beads
 description: "Implements beads by selecting the next actionable bead, executing the work, validating per the bead's DoD, and closing it. Works with both br/bv and bd tool ecosystems. Use when ready to start coding from an implementation-ready bead graph, or when told to implement/work on beads."
 argument-hint: "Optional: specific bead ID, label filter, or 'next' for auto-selection"
+metadata:
+  internal: true
 ---
 
 # Implementing Beads — AI-Driven Bead Execution

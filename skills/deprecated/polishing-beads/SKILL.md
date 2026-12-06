@@ -2,6 +2,8 @@
 name: polishing-beads
 description: "Structural/targeted readiness audit for bead graphs. Audits leaves for structural sizing and dependency correctness; subsequent passes only touch changed beads or frontier. Use when conversion detects exceptions, graph is legacy/un-audited, beads or frontier have changed, or user explicitly requests a readiness audit."
 argument-hint: "Optional: converter exceptions, changed beads/frontier, legacy scope, or explicit full scope (default: trigger-selected impacted scope; full only without a trustworthy baseline)"
+metadata:
+  internal: true
 ---
 
 # Polishing Beads — Structural/Targeted Readiness Audit

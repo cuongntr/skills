@@ -1,6 +1,8 @@
 ---
 name: feature-workflow
 description: End-to-end, risk-based process for delivering a feature or significant change from Intake through optional PRD/design, delivery plan, Beads, implementation, and closure. Use when the user wants to build or plan a feature, write/review delivery artifacts, convert a plan to Beads, or needs clear safety gates without forcing heavy documentation onto local low-risk work. Reads project context and escalates for schema, public contract, auth, cross-stack, architecture, or unclear requirements.
+metadata:
+  internal: true
 ---
 
 # Feature Workflow

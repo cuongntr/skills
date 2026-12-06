@@ -1,8 +1,17 @@
 # Changelog
 
-Versions follow [semver](https://semver.org/). For these skills, a **major** bump is any change that breaks a project already using them: a renamed identifier, status or document path in `conventions.md`, or a removed skill. A **minor** bump adds a skill or a behaviour. A **patch** fixes wording or a bug without changing what a project has to look like.
+Versions follow [semver](https://semver.org/). A change is **breaking** when it breaks a project or an install already using the skills: a renamed identifier, status or document path in `conventions.md`, a removed or renamed skill, or a moved skill folder (installs made with `npx skills add` by folder path stop updating).
+
+- From 1.0: a breaking change bumps the **major** version, a new skill or behaviour the **minor**, anything else the **patch**.
+- Before 1.0 (now): a breaking change bumps the **minor** version, everything else the **patch**. Read every minor release before updating.
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
+
+## 0.2.1 - 2026-12-06
+
+- Fix: `npx skills add cuongntr/skills` offered the deprecated Beads suite alongside the three loops. Skills in `deprecated/` and `in-progress/` now set `metadata.internal: true`, which hides them from the installer unless `INSTALL_INTERNAL_SKILLS=1` is set. `scripts/check_skills.py` enforces it.
+- Fix: the stand-in frontmatter parser in `scripts/check_skills.py` rejected a key with an empty value, such as `metadata:` before a nested block.
+- State the versioning rule for before and after 1.0. 0.2.0 was breaking for `npx` installs made by folder path, which is a minor bump before 1.0.
 
 ## 0.2.0 - 2026-12-06
 

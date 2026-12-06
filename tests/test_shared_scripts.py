@@ -299,6 +299,22 @@ class RepoInvariantTests(unittest.TestCase):
         self.assertEqual(data["description"], "Use when: x")
         self.assertIsNotNone(parse("---\nname: a\ndescription: Use when: x\n---\n")[1])
         self.assertEqual(parse("no frontmatter\n")[1], "no frontmatter block")
+        data, err = parse("---\nname: a\ndescription: b\nmetadata:\n  internal: true\n---\n")
+        self.assertIsNone(err)
+
+    def test_internal_flag(self):
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        try:
+            import check_skills
+        finally:
+            sys.path.pop(0)
+        internal = check_skills.is_internal
+        head = "---\nname: a\ndescription: b\n"
+        self.assertTrue(internal(head + "metadata:\n  internal: true\n---\n"))
+        self.assertTrue(internal(head + "metadata:\n  owner: x\n  internal: \"1\"\n---\n"))
+        self.assertFalse(internal(head + "metadata:\n  internal: false\n---\n"))
+        self.assertFalse(internal(head + "---\ninternal: true\n"))
+        self.assertFalse(internal(head + "internal: true\n---\n"))
 
 
 if __name__ == "__main__":
