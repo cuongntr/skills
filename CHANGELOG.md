@@ -7,6 +7,12 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.2.4 - 2026-12-07
+
+`delivering-work`, "Rounds": the round after the second `SEND BACK` is named as the third and last, and what it sends back goes to the owner, not to "whoever accepts work". An agent that accepts its own work therefore no longer settles the open findings itself, by fixing again or by closing with a residual risk it accepted alone: it fixes nothing more and closes nothing until the owner chooses, for each finding, to fix it in the package, open a new work item, or accept the risk. `work_items.py log` says the same: on the second send-back that its code-errors get one last round, from the third on that every open finding goes to the owner.
+
+A/B on the new eval `working-alone-the-owner-settles-what-the-last-round-leaves`, two runs per cell: 0.2.3 Haiku 2/6, Opus 3/6 (both models fixed again for a fourth round, or kept one finding to fix unasked); this text Haiku 5/6, Opus 6/6. A first wording ("one more round, and only one") left Haiku reading the third round's findings as the ones that get the extra round (2/6) and was replaced. `check-rounds-do-not-grow-the-package` unchanged: Haiku 3/6, Opus 6/6, as in 0.2.3.
+
 ## 0.2.3 - 2026-12-07
 
 `delivering-work`: an independent check that keeps sending a package back no longer grows it unasked. Under "Rounds": a round after a `SEND BACK` checks only the previous findings and the diff since the tree it checked, as does a change after a `PASS`; every finding names what it breaks (an acceptance criterion, a design section, an invariant) or is marked `beyond the package`; after the second `SEND BACK`, what is still open goes to whoever accepts work, and a finding that adds a threat, case or requirement the design does not name is a `spec-error` for the owner to settle (fix here and amend the design, a new work item, or accept the risk, recorded under the new `RISK ACCEPTED` line). The check block gains `ROUND` and a `breaks:` part per finding. A/B on the eval `check-rounds-do-not-grow-the-package`: Haiku 0/6 → 3/6 assertions, Opus 4/6 → 6/6.

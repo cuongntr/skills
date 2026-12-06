@@ -280,12 +280,14 @@ class WorkItemTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertNotIn("Stop fixing", out)
         code, out = run(ITEMS, "log", self.r.plan, "WP-001", "--file", os.path.join(self.r.root, "back.txt"))
-        self.assertIn("Stop fixing", out)                 # the second send-back goes to the owner
+        self.assertIn("Stop fixing", out)                 # the second send-back: one last round
+        code, out = run(ITEMS, "log", self.r.plan, "WP-001", "--file", os.path.join(self.r.root, "back.txt"))
+        self.assertIn("take every open finding to the owner", out)   # the third: the owner decides
         self.r.write("other.txt", "ITEM: FEAT-001/WP-002\nRESULT: ready for check\n")
         self.assertNotEqual(run(ITEMS, "log", self.r.plan, "WP-001", "--file",
                                 os.path.join(self.r.root, "other.txt"))[0], 0)
         log = os.path.join(os.path.dirname(self.r.plan), "work-items-log.md")
-        self.assertEqual(open(log, encoding="utf-8").read().count("CHECK: SEND BACK"), 2)
+        self.assertEqual(open(log, encoding="utf-8").read().count("CHECK: SEND BACK"), 3)
         self.assertNotIn("SEND BACK", open(os.path.join(os.path.dirname(self.r.plan), "work-items.md"),
                                            encoding="utf-8").read())   # the table stays a table
         # the row is a one-line summary; set and init leave the log alone
@@ -293,8 +295,8 @@ class WorkItemTests(unittest.TestCase):
         self.assertEqual(run(ITEMS, "set", self.r.plan, "WP-001", "done", "--evidence", "commit abc; PASS")[0], 0)
         run(ITEMS, "init", self.r.plan)
         out = run(ITEMS, "status", self.r.plan)[1]
-        self.assertIn("sent back: WP-001 2", out)
-        self.assertIn("causes: code-error 2", out)
+        self.assertIn("sent back: WP-001 3", out)
+        self.assertIn("causes: code-error 3", out)
         self.assertIn("1/3 done", out)
         rep = self.r.lint()[1]
         self.assertEqual((rep["errors"], rep["warnings"]), (0, 0), rep["items"])

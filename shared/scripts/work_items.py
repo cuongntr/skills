@@ -372,9 +372,12 @@ def main():
         append_log(args.plan, feature, text)
         print(f"{args.wp}: logged in {os.path.basename(log_path(args.plan))}")
         backs = sum(1 for w, b in read_log(args.plan) if w == args.wp and is_send_back(b))
-        if is_send_back(text) and backs >= SEND_BACKS_BEFORE_OWNER:
-            print(f"{args.wp}: sent back {backs} times. Stop fixing: take the open findings to whoever "
-                  "accepts work, sorted by cause (delivering-work, 'Rounds').")
+        if is_send_back(text) and backs == SEND_BACKS_BEFORE_OWNER:
+            print(f"{args.wp}: sent back {backs} times. Stop fixing: its code-errors get a third round, "
+                  "the last; take everything else to the owner, sorted by cause (delivering-work, 'Rounds').")
+        elif is_send_back(text) and backs > SEND_BACKS_BEFORE_OWNER:
+            print(f"{args.wp}: sent back {backs} times. Fix nothing more and close nothing: take every open "
+                  "finding to the owner, sorted by cause (delivering-work, 'Rounds').")
         return
 
     if args.cmd == "set":

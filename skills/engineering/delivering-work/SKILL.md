@@ -139,12 +139,14 @@ anyone deciding it should.
 - A change after a `PASS`, a cleanup included, is checked the same way: only its diff.
 - A finding marked `beyond the package` is not fixed inside it. It becomes a new work
   item or a question for the owner.
-- After the second `SEND BACK`, stop fixing and take what is still open to whoever
-  accepts work, sorted by cause. A `code-error` against the package is still fixed and
-  checked in one more round. A finding that adds a threat, a case or a requirement that
-  the design does not name is a `spec-error`, and the owner chooses between three
-  options:
-  - fix it in this package and amend the design;
+- After the second `SEND BACK`, stop fixing. Its `code-error` findings against the
+  package are still fixed and checked in a third round, and the third round is the
+  last. Whatever it sends back, and every other finding still open, goes to the owner
+  sorted by cause, even when you accept your own work: fix nothing more and close
+  nothing until the owner decides. A finding that adds a threat, a case or a
+  requirement that the design does not name is a `spec-error`. For each open finding
+  the owner chooses between three options:
+  - fix it in this package, amending the design for a `spec-error`;
   - open a new work item for it;
   - accept the risk.
 - A risk the owner accepts is written in the evidence under `RISK ACCEPTED`, with who
