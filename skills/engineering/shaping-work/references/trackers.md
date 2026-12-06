@@ -76,9 +76,18 @@ refuses to close one without evidence.
 python3 scripts/work_items.py init   docs/features/FEAT-001-x/plan.md
 python3 scripts/work_items.py ready  docs/features/FEAT-001-x/plan.md
 python3 scripts/work_items.py set    docs/features/FEAT-001-x/plan.md WP-001 doing
+python3 scripts/work_items.py log    docs/features/FEAT-001-x/plan.md WP-001 --file block.txt
 python3 scripts/work_items.py set    docs/features/FEAT-001-x/plan.md WP-001 done \
         --evidence "commit 4f2a9c1; scoped: cargo test -p mail pass; AC-001 pass"
 ```
+
+A row in `work-items.md` is one line of at most 300 characters: commit, tree,
+verification, check verdict. The full blocks from `delivering-work`'s
+`templates/evidence.md` (handing back, every check round, every block) are appended
+with `log` to `work-items-log.md` beside it. That file is what a tracker's comments
+would be. `log` refuses a `SEND BACK` or a block without a `CAUSE`, and says when a
+package has been sent back twice. `status` counts the times each package was sent back
+and the causes, which closing a feature reports.
 
 When more than one implementer works at a time, whoever hands out the items is the
 only one to run `set`, in the checkout of the branch everyone integrates into, and

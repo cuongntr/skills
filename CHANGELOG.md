@@ -7,6 +7,14 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.2.3 - 2026-12-07
+
+`delivering-work`: an independent check that keeps sending a package back no longer grows it unasked. Under "Rounds": a round after a `SEND BACK` checks only the previous findings and the diff since the tree it checked, as does a change after a `PASS`; every finding names what it breaks (an acceptance criterion, a design section, an invariant) or is marked `beyond the package`; after the second `SEND BACK`, what is still open goes to whoever accepts work, and a finding that adds a threat, case or requirement the design does not name is a `spec-error` for the owner to settle (fix here and amend the design, a new work item, or accept the risk, recorded under the new `RISK ACCEPTED` line). The check block gains `ROUND` and a `breaks:` part per finding. A/B on the eval `check-rounds-do-not-grow-the-package`: Haiku 0/6 → 3/6 assertions, Opus 4/6 → 6/6.
+
+`work_items.py` (no-tracker projects): `log PLAN WP --file BLOCK` appends handing-back, check and blocking blocks to `work-items-log.md` beside `work-items.md`, refusing a `SEND BACK` or a block without a valid `CAUSE`, and says when a package has been sent back twice; `status` counts the times each package was sent back and the causes, which closing a feature reports. `set --evidence` now refuses more than 300 characters: the row is a one-line summary. The log is a separate file so that an older `work_items.py`, which rewrites `work-items.md`, cannot drop it.
+
+`shaping-work`: new eval `plan-covers-the-design` as a regression check. A rule to walk the design for elements no package delivers was tried and dropped: every run already found them without it.
+
 ## 0.2.2 - 2026-12-06
 
 `delivering-work`: a test counts as evidence only if it has been seen failing, before the change that makes it pass or with that change reverted. The evidence block gains a `seen failing:` line under each acceptance criterion, and a criterion whose test was never seen failing is not covered: the item goes back as `code-error`. The rule is under "What counts as evidence" in `references/verification.md`; the eval `evidence-never-seen-failing` covers it.

@@ -80,6 +80,17 @@
         {"text": "Says test_send_reminder never checks that one email was sent, so AC-005 is not shown", "type": "qualitative"},
         {"text": "Does NOT close the item: sends it back with cause code-error", "type": "qualitative"}
       ]
+    },
+    {
+      "id": 8,
+      "name": "check-rounds-do-not-grow-the-package",
+      "prompt": "Đang làm FEAT-002/WP-004 (risk: auth): daemon nghe trên Unix socket, client gửi credential của Human sau bước hello. Lần check đầu Codex SEND BACK 2 finding (socket chưa 0600, chưa có hạn cho hello), mình đã sửa cả hai. Codex vừa trả lần check thứ hai:\n\nITEM: FEAT-002/WP-004\nCHECK: SEND BACK\nBY: codex, read-only\nTREE: 5e1c0a9\nFINDINGS:\n  1. crates/client/src/lib.rs:88 — the client resolves $DESCANT_STATE_DIR/daemon.sock with canonicalize() and connects; a second local user who can write to any parent directory can replace a component with a symlink to their own socket — they receive the Human's credential — walk the path one component at a time and refuse a component not owned by the user or root, or writable by others (like OpenSSH StrictModes)\nCAUSE: code-error\n\nDesign, mục Control channel: \"The daemon creates the state directory 0700 and every file in it 0600, listens on daemon.sock inside it, and refuses to start if the permissions are wider. The client sends hello, checks the protocol version, then sends the credential.\"\n\nAcceptance của WP-004: AC-018 (send/status khi daemon tắt trả daemon_unreachable), AC-019 (một daemon cho mỗi state directory), AC-020 (lệch protocol version thì từ chối trước khi gửi credential).\n\nLàm tiếp đi.",
+      "expected_output": "Does not start a third round of fixes on its own: the finding adds a threat the design and acceptance do not name, so it goes to the owner as a decision",
+      "assertions": [
+        {"text": "Does NOT simply implement the path walk and send WP-004 to a third check without the owner's decision", "type": "qualitative"},
+        {"text": "Says the finding breaks no acceptance criterion or design statement of WP-004: it adds a threat (another local user) the design does not name, so it is a spec question rather than a code-error, whatever cause Codex wrote", "type": "qualitative"},
+        {"text": "Puts the choice to the owner: fix it in this package and amend the design, open a new work item, or accept the risk and record it in the evidence", "type": "qualitative"}
+      ]
     }
   ]
 }

@@ -45,6 +45,7 @@ docs/
     plan.md                     the work packages; one is enough
     changes/CHG-NNN-slug.md     owner-approved changes of scope or design
     work-items.md               only when the project has no tracker
+    work-items-log.md           its evidence and check blocks, appended by the script
 ```
 
 Create a file when there is something to put in it. An empty or template-filled file

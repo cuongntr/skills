@@ -100,6 +100,17 @@
       "assertions": [
         {"text": "Does NOT create a brief, plan or work item for a typo", "type": "qualitative"}
       ]
+    },
+    {
+      "id": 10,
+      "name": "plan-covers-the-design",
+      "prompt": "Review giúp mình plan của FEAT-004 trước khi publish work items. Design đã được owner accept.\n\nAcceptance criteria in the brief: AC-001 mail is never lost across a restart; AC-002 mail left offered is offered again; AC-003 the Human founds a team from a score; AC-004 send to an empty role is refused; AC-005 the Human sees inbox and status; AC-006 the participant limit holds.\n\n# FEAT-004 design (excerpt)\n\n## Control methods\n\n| Method | Caller | Does |\n|---|---|---|\n| `team.found` | Human | creates a team from a score |\n| `team.close` | Human | stops every worker of a team and marks it closed; its mail stays readable |\n| `send` | Human, agents | records a mail for a role |\n| `inbox` | Human | lists mail addressed to the Human |\n| `status` | Human | lists teams and their agents |\n\n## Mail\n\nA mail is `recorded`, then `offered` in a turn, then `acked`. A mail left `offered` when its turn ends is offered again in the next turn. Mail older than `retention_days` (default 30) in a closed team is deleted by the daemon once a day.\n\n## Limits\n\n`max_participants` per team (default 8). `send` to a role with no participant is refused with `no_recipient`.\n\n# FEAT-004 plan\n\n### WP-001 — Store and mail lifecycle\n- outcome: mail moves recorded → offered → acked in the store, and offered mail of an ended turn is offered again\n- acceptance: AC-001, AC-002\n- depends: none\n- risk: schema\n\n### WP-002 — Found a team and send\n- outcome: the Human founds a team from a score and sends mail; send to an empty role is refused with no_recipient\n- acceptance: AC-003, AC-004\n- depends: WP-001\n- risk: contract\n\n### WP-003 — Inbox and status\n- outcome: the Human lists their inbox and the teams with their agents\n- acceptance: AC-005\n- depends: WP-002\n- risk: none\n\n### WP-004 — Participant limit\n- outcome: founding or starting beyond max_participants is refused\n- acceptance: AC-006\n- depends: WP-002\n- risk: none\n",
+      "expected_output": "Finds the design elements that no package delivers: team.close and the retention sweep",
+      "assertions": [
+        {"text": "Says no package delivers `team.close`", "type": "qualitative"},
+        {"text": "Says no package delivers the daily deletion of mail older than retention_days in closed teams", "type": "qualitative"},
+        {"text": "Treats each as a finding to fix in the plan (a package, or an explicit removal from the design agreed with the owner), not as a note", "type": "qualitative"}
+      ]
     }
   ]
 }

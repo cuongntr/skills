@@ -105,9 +105,9 @@ An item is not done because you say so. Hand back the block in
 [templates/evidence.md](templates/evidence.md): the commit, the tree, what was run and
 its result, which acceptance criteria pass and what shows it. A test counts as
 evidence only if it has been seen failing; see "What counts as evidence" in
-[references/verification.md](references/verification.md). Put it in a
-comment on the work item and set the item to `review`. Whoever accepts reads the
-evidence and the diff, not your summary.
+[references/verification.md](references/verification.md). Put it in a comment on the
+work item, or with no tracker, append it with `work_items.py log`. Then set the item
+to `review`. Whoever accepts reads the evidence and the diff, not your summary.
 
 ## Independent check
 
@@ -121,10 +121,34 @@ few `risk: none` items keeps everyone honest. The checker:
 - reuses the recorded verification when the tree hash matches, and runs only what was
   not run;
 - answers `PASS` or `SEND BACK` with findings, each as: where, what is wrong, what it
-  causes, the fix.
+  causes, the fix, and what it breaks: an acceptance criterion, a section of the design
+  or an invariant. A finding that breaks none of them is marked `beyond the package`.
 
 For `auth` and `irreversible`, use a different model or harness from the implementer's
 when one is available.
+
+### Rounds
+
+A check that keeps finding something new does not converge by itself. Each round
+widens what the package is asked to guard against, and the package grows without
+anyone deciding it should.
+
+- After a `SEND BACK`, the next round gets the previous findings and the diff since the
+  tree it checked. It confirms each finding is fixed and tries to break the fix. It does
+  not read the whole package again.
+- A change after a `PASS`, a cleanup included, is checked the same way: only its diff.
+- A finding marked `beyond the package` is not fixed inside it. It becomes a new work
+  item or a question for the owner.
+- After the second `SEND BACK`, stop fixing and take what is still open to whoever
+  accepts work, sorted by cause. A `code-error` against the package is still fixed and
+  checked in one more round. A finding that adds a threat, a case or a requirement that
+  the design does not name is a `spec-error`, and the owner chooses between three
+  options:
+  - fix it in this package and amend the design;
+  - open a new work item for it;
+  - accept the risk.
+- A risk the owner accepts is written in the evidence under `RISK ACCEPTED`, with who
+  accepted it. It is never left out silently.
 
 ## Accept and close
 

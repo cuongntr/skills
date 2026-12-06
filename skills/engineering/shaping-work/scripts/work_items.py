@@ -12,6 +12,8 @@ Only for a project with no tracker (status kept in work-items.md beside the plan
 
   work_items.py init   PLAN                 create or extend work-items.md; never resets a status
   work_items.py set    PLAN WP-003 done [--evidence "commit abc123; make test pass"]
+  work_items.py log    PLAN WP-003 --file BLOCK.txt   append a handing-back, check or blocking block
+                                            to work-items-log.md ('-' reads standard input)
 
 FILE for --status-json maps package to status, e.g. {"WP-001": "done", "WP-002": "doing"},
 built from whatever the tracker reports. Standard library only.
@@ -26,6 +28,9 @@ STATUSES = ["todo", "doing", "review", "done", "blocked"]
 RISKS = ["none", "schema", "data", "contract", "auth", "integration", "irreversible"]
 REVIEW_RISKS = {"schema", "data", "contract", "auth", "irreversible"}
 REQUIRED = ["outcome", "acceptance", "depends", "risk"]
+CAUSES = ["missing-context", "spec-error", "code-error", "environment"]
+EVIDENCE_MAX = 300   # a row is a one-line summary; the full blocks go in work-items-log.md
+SEND_BACKS_BEFORE_OWNER = 2
 HEAD_RX = re.compile(r"^#{2,4}\s+(WP-(\d+))\s*(?:[—–:-]\s*)?(.*?)\s*$")
 FIELD_RX = re.compile(r"^\s*[-*]\s+\**([a-z]+)\**\s*:\s*(.*?)\s*$")
 
@@ -185,6 +190,57 @@ def state_path(plan):
     return os.path.join(os.path.dirname(os.path.abspath(plan)), "work-items.md")
 
 
+def log_path(plan):
+    return os.path.join(os.path.dirname(os.path.abspath(plan)), "work-items-log.md")
+
+
+def read_log(plan):
+    """Return [(wp, block text)] for each fenced block in work-items-log.md."""
+    p = log_path(plan)
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding="utf-8") as fh:
+        lines = fh.read().split("\n")
+    out, block, fence = [], None, None
+    for line in lines:
+        if block is None:
+            m = re.match(r"^\s*(```|~~~)", line)
+            if m:
+                block, fence = [], m.group(1)
+            continue
+        if line.strip() == fence:
+            text = "\n".join(block)
+            m = re.search(r"^ITEM:\s*(?:FEAT-\d+/)?(WP-\d+)", text, re.M)
+            if m:
+                out.append((m.group(1), text))
+            block = None
+            continue
+        block.append(line)
+    return out
+
+
+def append_log(plan, feature, text):
+    p = log_path(plan)
+    new = not os.path.exists(p)
+    fence = "~~~" if "```" in text else "```"
+    with open(p, "a", encoding="utf-8") as fh:
+        if new:
+            fh.write("\n".join(["---", "type: work-items", "status: active", "owner: <owner>",
+                                "summary: Evidence, check and blocking blocks for the work packages in plan.md, "
+                                "oldest first. Appended only through `work_items.py log`.",
+                                f"feature: {feature}", "---", "", "# Log", ""]) + "\n")
+        fh.write(f"\n{fence}text\n{text}\n{fence}\n")
+
+
+def field(text, name):
+    m = re.search(rf"^{name}:\s*(.*?)\s*$", text, re.M)
+    return m.group(1) if m else None
+
+
+def is_send_back(text):
+    return (field(text, "CHECK") or "").upper().startswith("SEND BACK")
+
+
 def read_state(plan):
     """Return (header lines, {wp: [status, evidence]}) from work-items.md."""
     p = state_path(plan)
@@ -244,7 +300,7 @@ def statuses(args, wps):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("check", "export", "ready", "status", "init", "set"):
+    for name in ("check", "export", "ready", "status", "init", "set", "log"):
         sp = sub.add_parser(name)
         sp.add_argument("plan")
         if name == "export":
@@ -255,6 +311,9 @@ def main():
             sp.add_argument("wp")
             sp.add_argument("status", choices=STATUSES)
             sp.add_argument("--evidence", default=None)
+        if name == "log":
+            sp.add_argument("wp")
+            sp.add_argument("--file", required=True)
     args = ap.parse_args()
     feature, wps = read_plan(args.plan)
     root = repo_root(args.plan)
@@ -287,11 +346,46 @@ def main():
         print(f"{state_path(args.plan)}: {len(wps)} packages, {len(added)} added")
         return
 
+    if args.cmd == "log":
+        _, rows = read_state(args.plan)
+        if not rows:
+            fail("no work-items.md yet; run 'init' first")
+        if args.wp not in rows and args.wp not in {wp["id"] for wp in wps}:
+            fail(f"{args.wp} is not in the plan or in work-items.md")
+        try:
+            if args.file == "-":
+                text = sys.stdin.read()
+            else:
+                with open(args.file, encoding="utf-8") as fh:
+                    text = fh.read()
+        except OSError as exc:
+            fail(f"cannot read {args.file}: {exc}")
+        text = text.strip("\n")
+        named = re.search(r"^ITEM:\s*(?:(FEAT-\d+)/)?(WP-\d+)\s*$", text, re.M)
+        if not named:
+            fail("the block needs an 'ITEM: FEAT-NNN/WP-NNN' line, as in delivering-work's templates/evidence.md")
+        if named.group(2) != args.wp or (named.group(1) and feature and named.group(1) != feature):
+            fail(f"the block is for {named.group(0)[5:].strip()}, not {feature}/{args.wp}")
+        if is_send_back(text) or (field(text, "RESULT") or "").lower().startswith("blocked"):
+            if (field(text, "CAUSE") or "").lower() not in CAUSES:
+                fail(f"a SEND BACK or a blocked item needs 'CAUSE:' with one of {', '.join(CAUSES)}")
+        append_log(args.plan, feature, text)
+        print(f"{args.wp}: logged in {os.path.basename(log_path(args.plan))}")
+        backs = sum(1 for w, b in read_log(args.plan) if w == args.wp and is_send_back(b))
+        if is_send_back(text) and backs >= SEND_BACKS_BEFORE_OWNER:
+            print(f"{args.wp}: sent back {backs} times. Stop fixing: take the open findings to whoever "
+                  "accepts work, sorted by cause (delivering-work, 'Rounds').")
+        return
+
     if args.cmd == "set":
         header, rows = read_state(args.plan)
         if not rows:
             fail("no work-items.md yet; run 'init' first")
         evidence = None if args.evidence is None else re.sub(r"\s+", " ", args.evidence).replace("|", "/").strip()
+        if evidence and len(evidence) > EVIDENCE_MAX:
+            fail(f"--evidence is {len(evidence)} characters; keep the row to one line of at most {EVIDENCE_MAX} "
+                 f"(commit, tree, verification, check verdict) and put the full block in the log: "
+                 f"work_items.py log PLAN {args.wp} --file BLOCK.txt")
         if args.wp not in {wp["id"] for wp in wps}:
             # A package an approved change removed from the plan can only be closed.
             if args.wp in rows and args.status == "done" and evidence:
@@ -338,6 +432,17 @@ def main():
                     print(f"{wid}  {wst:8s} (no longer in the plan)")
         done = sum(1 for v in st.values() if v == "done")
         print(f"{done}/{len(wps)} done")
+        backs, causes = {}, {}
+        for wid, block in read_log(args.plan):
+            if is_send_back(block):
+                backs[wid] = backs.get(wid, 0) + 1
+            cause = (field(block, "CAUSE") or "").lower()
+            if cause in CAUSES:
+                causes[cause] = causes.get(cause, 0) + 1
+        if backs:
+            print("sent back: " + ", ".join(f"{w} {n}" for w, n in backs.items()))
+        if causes:
+            print("causes: " + ", ".join(f"{c} {n}" for c, n in sorted(causes.items(), key=lambda x: -x[1])))
 
 
 if __name__ == "__main__":
