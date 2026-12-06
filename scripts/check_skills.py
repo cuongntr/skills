@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Check the repository invariants that keep a release consistent.
+
+  python3 scripts/check_skills.py
+
+Checks:
+  - every SKILL.md has a frontmatter block with a non-empty `name` and `description`,
+    and `name` equals its folder name; names are unique across the repo
+  - frontmatter parses as YAML (with PyYAML when installed, as the installers do;
+    otherwise a stricter-than-needed stand-in that flags unquoted ": " in a value)
+  - the promoted skills (every skill outside skills/deprecated/ and skills/in-progress/)
+    are exactly the `skills` listed in .claude-plugin/plugin.json
+  - README.md links every promoted skill's folder
+  - CHANGELOG.md has a section for the version in .claude-plugin/plugin.json
+
+Exits 1 on any failure. Standard library only; PyYAML is optional.
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+UNSHIPPED = ("skills/deprecated/", "skills/in-progress/")
+
+try:
+    import yaml  # type: ignore
+except ImportError:  # pragma: no cover - depends on the environment
+    yaml = None
+
+
+def skill_dirs():
+    for base, dirs, files in os.walk(os.path.join(ROOT, "skills")):
+        dirs.sort()
+        if "SKILL.md" in files:
+            yield os.path.relpath(base, ROOT).replace(os.sep, "/")
+
+
+def parse_frontmatter(text):
+    """Return (dict, error). Error is None when the block parses."""
+    match = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", text, re.S)
+    if not match:
+        return None, "no frontmatter block"
+    block = match.group(1)
+    if yaml is not None:
+        try:
+            data = yaml.safe_load(block)
+        except yaml.YAMLError as exc:
+            return None, str(exc).splitlines()[0]
+        if not isinstance(data, dict):
+            return None, "frontmatter is not a mapping"
+        return data, None
+    data = {}
+    for line in block.splitlines():
+        if not line.strip() or line.startswith((" ", "\t", "#")):
+            continue
+        key, sep, value = line.partition(":")
+        if not sep:
+            return None, f"cannot parse line: {line!r}"
+        value = value.strip()
+        quoted = len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'"
+        if quoted:
+            value = value[1:-1]
+        elif ": " in value or value.endswith(":") or value[:1] in "&*!|>%@`[{":
+            return None, f"`{key}` needs quoting (contains ': ' or starts with a YAML indicator)"
+        data[key.strip()] = value
+    return data, None
+
+
+def main():
+    failures = []
+    names = {}
+    promoted = []
+
+    for rel in skill_dirs():
+        path = os.path.join(ROOT, rel, "SKILL.md")
+        with open(path, encoding="utf-8") as fh:
+            data, error = parse_frontmatter(fh.read())
+        if error:
+            failures.append(f"{rel}/SKILL.md: {error}")
+            continue
+        for key in ("name", "description"):
+            if not isinstance(data.get(key), str) or not data[key].strip():
+                failures.append(f"{rel}/SKILL.md: missing `{key}`")
+        name = data.get("name")
+        if isinstance(name, str) and name != os.path.basename(rel):
+            failures.append(f"{rel}/SKILL.md: name `{name}` does not match folder `{os.path.basename(rel)}`")
+        if name in names:
+            failures.append(f"{rel}: skill name `{name}` also used by {names[name]}")
+        names[name] = rel
+        if not (rel + "/").startswith(UNSHIPPED):
+            promoted.append(rel)
+
+    with open(os.path.join(ROOT, ".claude-plugin", "plugin.json"), encoding="utf-8") as fh:
+        plugin = json.load(fh)
+    listed = [p[2:] if p.startswith("./") else p for p in plugin.get("skills", [])]
+    for rel in sorted(set(promoted) - set(listed)):
+        failures.append(f"plugin.json: promoted skill {rel} is not listed in `skills`")
+    for rel in sorted(set(listed) - set(promoted)):
+        failures.append(f"plugin.json: `skills` lists {rel}, which is not a promoted skill")
+
+    with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
+        readme = fh.read()
+    for rel in promoted:
+        if f"({rel}/)" not in readme and f"({rel}/SKILL.md)" not in readme:
+            failures.append(f"README.md: no link to promoted skill {rel}/")
+
+    version = plugin.get("version", "")
+    with open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8") as fh:
+        changelog = fh.read()
+    if not re.search(rf"^## {re.escape(version)}\b", changelog, re.M):
+        failures.append(f"CHANGELOG.md: no `## {version}` section for the plugin.json version")
+
+    if failures:
+        print("\n".join(failures))
+        print(f"\n{len(failures)} problem(s).")
+        sys.exit(1)
+    parser = "PyYAML" if yaml is not None else "stand-in parser"
+    print(f"{len(names)} skills checked ({len(promoted)} promoted, frontmatter via {parser}); all invariants hold.")
+
+
+if __name__ == "__main__":
+    main()

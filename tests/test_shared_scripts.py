@@ -282,5 +282,24 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
 
+class RepoInvariantTests(unittest.TestCase):
+    def test_repository_passes(self):
+        code, out = run(os.path.join(ROOT, "scripts", "check_skills.py"))
+        self.assertEqual(code, 0, out)
+
+    def test_frontmatter_stand_in_parser(self):
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        try:
+            import check_skills
+        finally:
+            sys.path.pop(0)
+        parse = check_skills.parse_frontmatter
+        data, err = parse("---\nname: a\ndescription: \"Use when: x\"\n---\nbody\n")
+        self.assertIsNone(err)
+        self.assertEqual(data["description"], "Use when: x")
+        self.assertIsNotNone(parse("---\nname: a\ndescription: Use when: x\n---\n")[1])
+        self.assertEqual(parse("no frontmatter\n")[1], "no frontmatter block")
+
+
 if __name__ == "__main__":
     unittest.main()

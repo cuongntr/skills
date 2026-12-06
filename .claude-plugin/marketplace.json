@@ -1,0 +1,17 @@
+{
+  "name": "cuongntr",
+  "owner": {
+    "name": "cuongntr",
+    "url": "https://github.com/cuongntr"
+  },
+  "description": "Agent skills by cuongntr, as an installable plugin.",
+  "plugins": [
+    {
+      "name": "cuongntr-skills",
+      "source": "./",
+      "description": "The three loops (product stewardship, shaping work, delivering work), architecture premise audit, and workspace protocol authoring.",
+      "category": "engineering",
+      "keywords": ["skills", "product", "planning", "delivery", "architecture"]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML (frontmatter is parsed the way installers parse it)
+        run: pip install pyyaml
+      - name: Repository invariants
+        run: python3 scripts/check_skills.py
+      - name: Shared files in sync
+        run: python3 scripts/sync_shared.py --check
+      - name: Tests
+        run: python3 -m unittest discover -s tests
