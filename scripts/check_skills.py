@@ -4,11 +4,13 @@
   python3 scripts/check_skills.py
 
 Checks:
+  - every skill sits at skills/<bucket>/<skill>/ with a known bucket, and each
+    bucket's README.md links every skill in it
   - every SKILL.md has a frontmatter block with a non-empty `name` and `description`,
     and `name` equals its folder name; names are unique across the repo
   - frontmatter parses as YAML (with PyYAML when installed, as the installers do;
     otherwise a stricter-than-needed stand-in that flags unquoted ": " in a value)
-  - the promoted skills (every skill outside skills/deprecated/ and skills/in-progress/)
+  - the promoted skills (every skill in a shipped bucket)
     are exactly the `skills` listed in .claude-plugin/plugin.json
   - README.md links every promoted skill's folder
   - CHANGELOG.md has a section for the version in .claude-plugin/plugin.json
@@ -21,7 +23,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UNSHIPPED = ("skills/deprecated/", "skills/in-progress/")
+SHIPPED_BUCKETS = ("engineering", "productivity", "tools")
+UNSHIPPED_BUCKETS = ("in-progress", "deprecated")
 
 try:
     import yaml  # type: ignore
@@ -71,6 +74,7 @@ def main():
     failures = []
     names = {}
     promoted = []
+    by_bucket = {b: [] for b in SHIPPED_BUCKETS + UNSHIPPED_BUCKETS}
 
     for rel in skill_dirs():
         path = os.path.join(ROOT, rel, "SKILL.md")
@@ -88,8 +92,24 @@ def main():
         if name in names:
             failures.append(f"{rel}: skill name `{name}` also used by {names[name]}")
         names[name] = rel
-        if not (rel + "/").startswith(UNSHIPPED):
+        parts = rel.split("/")
+        if len(parts) != 3 or parts[1] not in by_bucket:
+            failures.append(f"{rel}: a skill must sit at skills/<bucket>/<skill>/, bucket one of {', '.join(by_bucket)}")
+            continue
+        by_bucket[parts[1]].append(parts[2])
+        if parts[1] in SHIPPED_BUCKETS:
             promoted.append(rel)
+
+    for bucket, skills in by_bucket.items():
+        readme_path = os.path.join(ROOT, "skills", bucket, "README.md")
+        if not os.path.exists(readme_path):
+            failures.append(f"skills/{bucket}/README.md: missing")
+            continue
+        with open(readme_path, encoding="utf-8") as fh:
+            bucket_readme = fh.read()
+        for skill in skills:
+            if f"(./{skill}/SKILL.md)" not in bucket_readme:
+                failures.append(f"skills/{bucket}/README.md: no link `(./{skill}/SKILL.md)` to {skill}")
 
     with open(os.path.join(ROOT, ".claude-plugin", "plugin.json"), encoding="utf-8") as fh:
         plugin = json.load(fh)

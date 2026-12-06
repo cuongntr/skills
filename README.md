@@ -16,22 +16,28 @@ On Claude Code 2.1.275 or later, in a session: `/plugin install cuongntr-skills 
 **Codex, Cursor, OpenCode and other agents**, with the [`skills`](https://github.com/vercel-labs/skills) CLI (editable copies, updated by hand):
 
 ```bash
-npx skills add cuongntr/skills/skills/three-loops -g
-npx skills add cuongntr/skills -g -s architecture-premise-audit
+npx skills add cuongntr/skills/skills/engineering -g    # one bucket
+npx skills add cuongntr/skills -g -s shaping-work        # or name the skills
 npx skills update -g          # later, to pick up changes
 ```
 
 Pick one route per agent: installing both gives you every skill twice. See [CHANGELOG.md](CHANGELOG.md) for what changed between versions, and which changes break a project already using the skills.
 
-## The three loops
+## Skills
 
-In `skills/three-loops/`.
+Skills are grouped into buckets under `skills/`. Each bucket has a README listing its skills.
+
+### Engineering
+
+In [`skills/engineering/`](skills/engineering/README.md).
+
+**The three loops**: one system at three time scales. Harness-neutral, model-neutral and tracker-neutral (Beads, Jira, Plane, another tracker, or a markdown file: see `shared/trackers.md`). In a new repository, start with `product-stewardship`.
 
 | Skill | Loop | Purpose |
 | --- | --- | --- |
-| [`product-stewardship`](skills/three-loops/product-stewardship/) | product (weeks) | Keep the living layer true and small: product PRD, glossary, architecture, invariants, decisions, roadmap, `AGENTS.md`. Direction reviews. |
-| [`shaping-work`](skills/three-loops/shaping-work/) | feature (days) | Route a request by risk, write only the documents that risk calls for, get them independently reviewed, publish work items. |
-| [`delivering-work`](skills/three-loops/delivering-work/) | task (hours) | Take one work item from ready to done with evidence, verify in proportion to risk, close the feature back into the living docs. |
+| [`product-stewardship`](skills/engineering/product-stewardship/) | product (weeks) | Keep the living layer true and small: product PRD, glossary, architecture, invariants, decisions, roadmap, `AGENTS.md`. Direction reviews. |
+| [`shaping-work`](skills/engineering/shaping-work/) | feature (days) | Route a request by risk, write only the documents that risk calls for, get them independently reviewed, publish work items. |
+| [`delivering-work`](skills/engineering/delivering-work/) | task (hours) | Take one work item from ready to done with evidence, verify in proportion to risk, close the feature back into the living docs. |
 
 ```text
 product-stewardship ── living docs ──▶ shaping-work ── work items ──▶ delivering-work
@@ -39,30 +45,41 @@ product-stewardship ── living docs ──▶ shaping-work ── work items 
         └──────────────── fold the finished feature back ──────────────────┘
 ```
 
-They work with Beads, Jira, Plane, another tracker, or a markdown file: see `shared/trackers.md`. In a new repository, start with `product-stewardship` to set up the living docs.
-
-## Other skills
+**Audits**
 
 | Skill | Purpose |
 | --- | --- |
-| [`architecture-premise-audit`](skills/audits/architecture-premise-audit/) | Test whether a project is built around the right system archetype. |
-| [`authoring-workspace-protocol`](skills/paseo-room/authoring-workspace-protocol/) | Create concise repository-specific workspace protocol overrides. Specific to paseo-room. |
+| [`architecture-premise-audit`](skills/engineering/architecture-premise-audit/) | Test whether a project is built around the right system archetype. |
 
-## Deprecated: the Beads suite
+### Tools
 
-`feature-workflow`, `reviewing-plan`, `converting-plan-to-beads`, `polishing-beads` and `implementing-beads` are in [`skills/deprecated/beads-workflow/`](skills/deprecated/) and are no longer shipped. The three loops replace them, with Beads as one tracker among several.
+In [`skills/tools/`](skills/tools/README.md). Each is useful only if you use that tool.
 
-Do not install both: they use different identifiers, statuses and document layouts. To move a project over, remove the old skills (`npx skills remove -g feature-workflow reviewing-plan converting-plan-to-beads polishing-beads implementing-beads`, or delete their folders), install the plugin, and keep the project's existing identifiers by declaring them in `.docs-conventions.json` (see `shared/conventions.md`).
+| Skill | Purpose |
+| --- | --- |
+| [`authoring-workspace-protocol`](skills/tools/authoring-workspace-protocol/) | Create concise repository-specific workspace protocol overrides for paseo-room. |
+
+### Productivity
+
+In [`skills/productivity/`](skills/productivity/README.md). Empty for now.
+
+### Not shipped
+
+- [`skills/in-progress/`](skills/in-progress/README.md): skills being tried out. Public, but not in the plugin.
+- [`skills/deprecated/`](skills/deprecated/README.md): the Beads suite (`feature-workflow`, `reviewing-plan`, `converting-plan-to-beads`, `polishing-beads`, `implementing-beads`), replaced by the three loops.
+
+Do not install the Beads suite alongside the three loops: they use different identifiers, statuses and document layouts. To move a project over, remove the old skills (`npx skills remove -g feature-workflow reviewing-plan converting-plan-to-beads polishing-beads implementing-beads`, or delete their folders), install the plugin, and keep the project's existing identifiers by declaring them in `.docs-conventions.json` (see `shared/conventions.md`).
 
 ## Repository layout
 
 ```text
 skills/
-  three-loops/      product-stewardship, shaping-work, delivering-work      shipped
-  audits/           architecture-premise-audit                              shipped
-  paseo-room/       authoring-workspace-protocol                            shipped
+  engineering/      product-stewardship, shaping-work, delivering-work,
+                    architecture-premise-audit                              shipped
+  productivity/     (empty)                                                 shipped
+  tools/            authoring-workspace-protocol                            shipped
   in-progress/      skills being tried out                                  not shipped
-  deprecated/       beads-workflow                                          not shipped
+  deprecated/       the Beads suite                                         not shipped
 shared/             sources copied into the three-loops skills
 scripts/            sync_shared.py, check_skills.py, link-skills.sh
 tests/              tests for the shared scripts and the repository checks

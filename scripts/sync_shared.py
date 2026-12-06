@@ -13,7 +13,7 @@ import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GROUP = "skills/three-loops"
+GROUP = "skills/engineering"
 SKILLS = ["product-stewardship", "shaping-work", "delivering-work"]
 # shared path -> (path inside each skill, skills that receive it)
 MAP = {

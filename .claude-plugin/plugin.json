@@ -1,6 +1,6 @@
 {
   "name": "cuongntr-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Agent skills by cuongntr: the three loops (product stewardship, shaping work, delivering work), architecture premise audit, and workspace protocol authoring.",
   "author": {
     "name": "cuongntr",
@@ -10,10 +10,10 @@
   "license": "MIT",
   "keywords": ["skills", "product", "planning", "delivery", "architecture"],
   "skills": [
-    "./skills/three-loops/product-stewardship",
-    "./skills/three-loops/shaping-work",
-    "./skills/three-loops/delivering-work",
-    "./skills/audits/architecture-premise-audit",
-    "./skills/paseo-room/authoring-workspace-protocol"
+    "./skills/engineering/product-stewardship",
+    "./skills/engineering/shaping-work",
+    "./skills/engineering/delivering-work",
+    "./skills/engineering/architecture-premise-audit",
+    "./skills/tools/authoring-workspace-protocol"
   ]
 }
