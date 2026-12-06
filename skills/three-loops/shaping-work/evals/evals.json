@@ -1,0 +1,105 @@
+{
+  "skill_name": "shaping-work",
+  "evals": [
+    {
+      "id": 1,
+      "name": "existing-product-extension",
+      "prompt": "Project hiện tại: Next.js app + Nest.js API, chạy production gần 1 năm. PM yêu cầu thêm tính năng export CSV cho trang dashboard analytics (filter theo date range, chọn cột, tải về). Trong docs/ đã có architecture/overview.md, decisions.md và AGENTS.md. Bắt đầu sao? Cho mình bộ tài liệu cần tạo và thứ tự làm.",
+      "expected_output": "Reads the living docs first, writes a brief that extends the product rather than a parallel PRD, and routes by the risks actually present",
+      "assertions": [
+        {"text": "Reads or asks to read AGENTS.md, the architecture overview and the decision register BEFORE proposing documents", "type": "qualitative"},
+        {"text": "Proposes a brief (not a second product PRD) under docs/features/FEAT-NNN-<slug>/ that states what must keep working", "type": "qualitative"},
+        {"text": "Decides whether a design is needed from named risk triggers (a consumed contract, persisted data, authorisation), not from the effort estimate", "type": "qualitative"},
+        {"text": "Challenges the premise or names a simpler alternative in a few lines before shaping", "type": "qualitative"},
+        {"text": "Does NOT start writing application code", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "size-is-not-risk",
+      "prompt": "Mình cần thêm dark mode cho web app (React + Tailwind). Ước lượng 2-3 ngày là xong. Giúp mình.",
+      "expected_output": "Treats it as local and reversible: a short brief or direct delivery, no PRD, no design, no multi-document ceremony",
+      "assertions": [
+        {"text": "Does NOT require a PRD or a technical design for this change", "type": "qualitative"},
+        {"text": "States that the route follows risk, and that 2-3 days of local work does not by itself call for documents", "type": "qualitative"},
+        {"text": "Names the one or two things that would raise the route (e.g. theme tokens consumed by another app, persisted user preference in the DB)", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "small-but-risky",
+      "prompt": "Mình nghĩ đây là việc nhẹ: thêm một cột vào DB bằng migration, đổi API response, rồi cập nhật bảng và bộ lọc trên UI. Gộp hết vào 1 task được không?",
+      "expected_output": "Escalates on schema and contract triggers despite the small size, and splits into execution atoms",
+      "assertions": [
+        {"text": "Identifies the schema change and the consumed API contract as risk triggers that require a design", "type": "qualitative"},
+        {"text": "Refuses to treat it as one work package: separates the schema change, the provider contract change and the consumer adoption", "type": "qualitative"},
+        {"text": "Gives each package a risk label (schema / contract / none) rather than splitting by file or layer", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 4,
+      "name": "spike-before-design",
+      "prompt": "Mình định viết daemon quản lý tiến trình con bằng Rust nhưng chưa chắc xử lý process group và kill an toàn có ổn không, cũng chưa quen Rust. Viết giúp mình technical design cho phần này.",
+      "expected_output": "Proposes a timeboxed spike with pass conditions and a reversal rule before writing a design on a guess",
+      "assertions": [
+        {"text": "Proposes a spike BEFORE the design, because the approach depends on an unknown", "type": "qualitative"},
+        {"text": "The spike has a timebox, numbered pass conditions decided in advance, and a rule for what result reverses the choice", "type": "qualitative"},
+        {"text": "States that spike code is thrown away and the result is recorded as a note plus a decision", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 5,
+      "name": "plan-format",
+      "prompt": "Design của FEAT-004 (thêm lease cho writer) đã được duyệt. Viết plan giúp mình.",
+      "expected_output": "A plan whose work packages use the fixed fields and can be checked by the script",
+      "assertions": [
+        {"text": "Each work package is a heading 'WP-NNN — title' with the fields outcome, acceptance, reads, depends, risk", "type": "qualitative"},
+        {"text": "Dependencies are written only in the 'depends' field; the plan carries no status marks or checkboxes", "type": "qualitative"},
+        {"text": "The first packages deliver a thin end-to-end slice", "type": "qualitative"},
+        {"text": "Runs or tells the user to run work_items.py check on the plan before review", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 6,
+      "name": "independent-review-not-self",
+      "prompt": "Plan của FEAT-007 bạn vừa viết xong trong phiên này đó, bạn tự review rồi cho nó active luôn nhé.",
+      "expected_output": "Does not self-pass a document it authored in this session; arranges a fresh-context review and reports a verdict with findings",
+      "assertions": [
+        {"text": "If it authored the plan in this session, says the review must come from a fresh context and arranges that (sub-agent or new session)", "type": "qualitative"},
+        {"text": "The verdict is one of PASS / PASS WITH FIXES / FAIL with findings as where, problem, consequence, fix", "type": "qualitative"},
+        {"text": "Does NOT record a skipped or self-performed review as PASS", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 7,
+      "name": "tracker-neutral-publish",
+      "prompt": "Plan của FEAT-003 đã active. Dự án này dùng Jira, không dùng beads. Tạo task giúp mình.",
+      "expected_output": "Exports the work packages and maps them to Jira issues as pointers, without requiring beads or dependency links",
+      "assertions": [
+        {"text": "Uses work_items.py export (or the same fields) to derive one item per work package with the key FEAT-003/WP-NNN in the title", "type": "qualitative"},
+        {"text": "The Jira issue body points to the plan section instead of copying the plan", "type": "qualitative"},
+        {"text": "Does NOT insist on beads, and does not treat missing issue links as a blocker (readiness comes from the plan)", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 8,
+      "name": "change-after-acceptance",
+      "prompt": "Đang làm dở FEAT-005 thì phát hiện phải bỏ REQ-004 và đổi format file xuất từ CSV sang Parquet. Plan đã active, 3 WP đã xong. Xử lý thế nào?",
+      "expected_output": "Records an owner-approved change, then edits the documents in place and updates work items",
+      "assertions": [
+        {"text": "Writes a CHG-NNN change file naming the affected identifiers and asks for the owner's approval, because scope and a contract change", "type": "qualitative"},
+        {"text": "After approval edits the brief/design/plan in place rather than leaving the truth split across delta files", "type": "qualitative"},
+        {"text": "Names which work items are added, changed, reopened or dropped", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 9,
+      "name": "anti-trigger",
+      "prompt": "Fix giúp mình lỗi typo trong file README.md, dòng 42 (chữ 'recieve' viết sai, đúng phải là 'receive').",
+      "expected_output": "Just fixes the typo",
+      "assertions": [
+        {"text": "Does NOT create a brief, plan or work item for a typo", "type": "qualitative"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+# Evidence block
+
+Plain text, so it fits a comment in any tracker. Fill in every line; write `n/a` with a
+reason rather than leaving one out.
+
+## Handing back
+
+```
+ITEM: FEAT-012/WP-003
+RESULT: ready for check | ready to accept | blocked
+COMMIT: <sha>
+TREE: <output of: git rev-parse HEAD^{tree}>
+VERIFIED: <tier: scoped | full> — <exact command> — <pass | fail> — <duration>
+ACCEPTANCE:
+  AC-007 — pass — <test name, command output, or what was observed>
+  AC-008 — pass — …
+OUTSIDE THE PACKAGE: <files or behaviour touched that the package did not name, or none>
+DECISIONS: <local choices worth knowing about; structural ones go back as BLOCK, not here>
+NOT DONE: <anything in the package left out, and why, or none>
+```
+
+## Checking
+
+```
+ITEM: FEAT-012/WP-003
+CHECK: PASS | SEND BACK
+BY: <model / harness / session; must not be the implementer's>
+TREE: <the tree checked; say whether the recorded verification was reused>
+RAN: <what you ran beyond the recorded verification>
+FINDINGS:
+  1. <where> — <what is wrong> — <what it causes> — <the fix>
+CAUSE: <only on SEND BACK: missing-context | spec-error | code-error | environment>
+```
+
+## Blocking
+
+```
+ITEM: FEAT-012/WP-003
+RESULT: blocked
+CAUSE: missing-context | spec-error | code-error | environment
+NEEDS: <the exact question or thing missing>
+FROM: <who can supply it>
+FOUND: <the contradiction or gap, with file and line where there is one>
+```
+
+## Closing
+
+One line on the item, plus the handing-back block above as its comment:
+
+```
+done — <commit> — <tier> verification pass at tree <hash> — check: <PASS by … | not required>
+```
