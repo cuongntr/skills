@@ -18,7 +18,8 @@ Not shipped:
 - `deprecated/`: no longer shipped or maintained. Do not edit except to fix a link.
 
 Pick the bucket by what the skill is for, not by which suite it belongs to. A suite of related skills lives side by side in one bucket, and the bucket README shows how they relate. A new bucket is a decision: add it to `SHIPPED_BUCKETS` or `UNSHIPPED_BUCKETS` in `scripts/check_skills.py`, give it a README, and record it in the changelog.
-- `shared/`: the only place to edit files that several skills carry. Never edit the copies under a skill's `references/` or `scripts/` directly.
+
+`shared/` is the only place to edit files that several skills carry. Never edit the copies under a skill's `references/` or `scripts/` directly.
 
 ## Invariants (checked by `scripts/check_skills.py` in CI)
 
@@ -33,7 +34,19 @@ Pick the bucket by what the skill is for, not by which suite it belongs to. A su
 
 - Edited `shared/`: run `python3 scripts/sync_shared.py`, then commit the copies with it.
 - Added, renamed, promoted or deprecated a skill: move the folder, set or remove `metadata.internal`, update `plugin.json`, `README.md` and both bucket READMEs, then run `scripts/link-skills.sh` to refresh local links.
+- Changed what a shipped skill makes an agent do, promoted a skill, or ported one from elsewhere: first show that it changes the result (next section).
 - Before a commit: `python3 scripts/check_skills.py && python3 scripts/sync_shared.py --check && python3 -m unittest discover -s tests`.
+
+## Show that a change matters
+
+A change ships only if it makes an agent do better than it already does without it. Reading the text cannot tell: of five proposals that looked useful on review, A/B runs found four that did not change the result.
+
+1. **Write the case first.** Add it to the skill's `evals/evals.json` (create the file if there is none): a prompt and the assertions a good reply meets. The prompt shows the situation and never names the flaw; a prompt that hints at the answer lets every version pass. The assertions stay as written once the runs start.
+2. **Make two copies** of the skill folder outside the repository, without `evals/`, so no agent can read the assertions: the skill as on `main` and the skill as changed. For a new or ported skill, the "before" side is no skill at all.
+3. **Run subagents** on the same prompt against each copy, on a small and a large model (Haiku and Opus), at least twice each. Tell each to read the skill's `SKILL.md` and follow it, and to read nothing but its skill copy and its own working directory; never say what is being compared. A skill that acts on code gets a small repository per run, graded afterwards by checks the agent never saw.
+4. **Grade** every reply against the assertions. Ship the parts that changed which assertions pass and drop the rest. Record in the commit message what the runs showed, and keep the case in `evals/evals.json` as a regression check.
+
+Fixes to links, typos and wording that keep the meaning need no runs.
 
 ## Releasing
 

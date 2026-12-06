@@ -9,6 +9,6 @@ metadata:
   internal: true
 ```
 
-To promote a skill: move its folder to a shipped bucket, remove the `metadata.internal` flag, and list it in `.claude-plugin/plugin.json`, `README.md`, the bucket README and the changelog.
+To promote a skill, first show that it changes what an agent does compared with no skill at all ("Show that a change matters" in [CLAUDE.md](../../CLAUDE.md)). Then move its folder to a shipped bucket, remove the `metadata.internal` flag, and list it in `.claude-plugin/plugin.json`, `README.md`, the bucket README and the changelog.
 
 This bucket is currently empty.
