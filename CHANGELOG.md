@@ -7,6 +7,10 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.2.2 - 2026-12-06
+
+`delivering-work`: a test counts as evidence only if it has been seen failing, before the change that makes it pass or with that change reverted. The evidence block gains a `seen failing:` line under each acceptance criterion, and a criterion whose test was never seen failing is not covered: the item goes back as `code-error`. The rule is under "What counts as evidence" in `references/verification.md`; the eval `evidence-never-seen-failing` covers it.
+
 ## 0.2.1 - 2026-12-06
 
 - Fix: `npx skills add cuongntr/skills` offered the deprecated Beads suite alongside the three loops. Skills in `deprecated/` and `in-progress/` now set `metadata.internal: true`, which hides them from the installer unless `INSTALL_INTERNAL_SKILLS=1` is set. `scripts/check_skills.py` enforces it.

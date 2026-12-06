@@ -1,4 +1,4 @@
-# Verification tiers
+# Verification
 
 Checks are how a repository tells an agent it is wrong, so they are worth their cost.
 But a full suite run two or three times per work item, on a suite that grows every
@@ -39,6 +39,20 @@ Raise the tier when:
 - scoped checks cannot see the outcome (it only shows end to end).
 
 Never lower it below the table.
+
+## What counts as evidence
+
+A passing test is evidence only if it could have failed. Every test written or changed
+for an acceptance criterion is **seen failing** once: run it before the change that
+makes it pass, or with that change reverted, and watch it fail for the reason the
+criterion names. Record how on the criterion's `seen failing:` line of the evidence
+block. A test that has never failed has not shown that it can: one whose expected value
+is recomputed the way the code computes it, or that checks a call on a mock of the
+project's own code instead of the outcome the criterion names, passes whatever the code
+does.
+
+A criterion whose test has not been seen failing is not covered. Whoever checks or
+accepts sends the item back with cause `code-error`.
 
 ## Do not run the same thing twice
 

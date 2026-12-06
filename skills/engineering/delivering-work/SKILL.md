@@ -103,9 +103,11 @@ a package gets from its `risk` are in
 
 An item is not done because you say so. Hand back the block in
 [templates/evidence.md](templates/evidence.md): the commit, the tree, what was run and
-its result, which acceptance criteria pass and what shows it. Put it in a comment on
-the work item and set the item to `review`. Whoever accepts reads the evidence and the
-diff, not your summary.
+its result, which acceptance criteria pass and what shows it. A test counts as
+evidence only if it has been seen failing; see "What counts as evidence" in
+[references/verification.md](references/verification.md). Put it in a
+comment on the work item and set the item to `review`. Whoever accepts reads the
+evidence and the diff, not your summary.
 
 ## Independent check
 
@@ -126,10 +128,11 @@ when one is available.
 
 ## Accept and close
 
-Close the item when the evidence covers every acceptance criterion and any required
-check passed. Record the close with the commit and what was verified. If work is sent
-back or blocked, record why with one cause label, so the project learns where its
-problems come from:
+Close the item when the evidence covers every acceptance criterion, as "What counts as
+evidence" in references/verification.md defines it, and any required check passed.
+Record the close with the commit and what was verified. If work is sent back or
+blocked, record why with one cause label, so the project learns where its problems
+come from:
 
 | Cause | Means | Fix it in |
 |---|---|---|

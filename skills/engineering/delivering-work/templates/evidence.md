@@ -13,6 +13,7 @@ TREE: <output of: git rev-parse HEAD^{tree}>
 VERIFIED: <tier: scoped | full> — <exact command> — <pass | fail> — <duration>
 ACCEPTANCE:
   AC-007 — pass — <test name, command output, or what was observed>
+           seen failing: <before the change | with the change reverted | n/a, not a test>
   AC-008 — pass — …
 OUTSIDE THE PACKAGE: <files or behaviour touched that the package did not name, or none>
 DECISIONS: <local choices worth knowing about; structural ones go back as BLOCK, not here>

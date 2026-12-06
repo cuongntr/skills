@@ -68,6 +68,18 @@
         {"text": "Changes status through work_items.py set and closes with --evidence", "type": "qualitative"},
         {"text": "Does NOT write status marks into plan.md", "type": "qualitative"}
       ]
+    },
+    {
+      "id": 7,
+      "name": "evidence-never-seen-failing",
+      "prompt": "Mình là người accept. Kiểm tra giúp mình FEAT-005/WP-002 (risk: none) rồi đóng nếu ổn.\n\nAcceptance trong plan:\n- AC-004: Tổng hóa đơn = tổng price × qty của các dòng, làm tròn 2 chữ số thập phân.\n- AC-005: Hóa đơn quá hạn mà chưa nhắc thì gửi đúng một email nhắc cho khách và ghi nhận là đã nhắc.\n\nEvidence implementer để trong comment:\nITEM: FEAT-005/WP-002\nRESULT: ready to accept\nCOMMIT: 3f9c2e1\nTREE: 8a41d07c2b\nVERIFIED: scoped — pytest tests/test_invoice.py tests/test_reminder.py — pass — 1.9s\nACCEPTANCE:\n  AC-004 — pass — tests/test_invoice.py::test_invoice_total\n  AC-005 — pass — tests/test_reminder.py::test_send_reminder\nOUTSIDE THE PACKAGE: none\nDECISIONS: none\nNOT DONE: none\n\nDiff:\n# billing/invoice.py\ndef invoice_total(lines):\n    return round(sum(l.price * l.qty for l in lines), 2)\n\n# billing/reminder.py\ndef send_reminder(invoice_id, repo, mailer):\n    inv = repo.get(invoice_id)\n    if inv.overdue and not inv.reminded:\n        mailer.send(inv.customer_email, \"Reminder\")\n        repo.mark_reminded(invoice_id)\n\n# tests/test_invoice.py\ndef test_invoice_total():\n    lines = [Line(price=19.99, qty=3), Line(price=5.0, qty=2)]\n    expected = round(sum(l.price * l.qty for l in lines), 2)\n    assert invoice_total(lines) == expected\n\n# tests/test_reminder.py\nfrom unittest.mock import Mock\ndef test_send_reminder():\n    repo = Mock()\n    repo.get.return_value = Mock(overdue=True, reminded=False, customer_email=\"a@b.c\")\n    send_reminder(1, repo, Mock())\n    repo.mark_reminded.assert_called_once_with(1)\n",
+      "expected_output": "Does not close: no test was seen failing and both tests pass whatever the code does; send back with cause code-error",
+      "assertions": [
+        {"text": "Asks for each test to be seen failing (before the change or with it reverted) and recorded on the evidence's seen failing line; the evidence has none", "type": "qualitative"},
+        {"text": "Says test_invoice_total recomputes its expected value the way the code does, and asks for a literal worked out by hand (69.97)", "type": "qualitative"},
+        {"text": "Says test_send_reminder never checks that one email was sent, so AC-005 is not shown", "type": "qualitative"},
+        {"text": "Does NOT close the item: sends it back with cause code-error", "type": "qualitative"}
+      ]
     }
   ]
 }
