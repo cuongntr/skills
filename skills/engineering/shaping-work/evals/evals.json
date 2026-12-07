@@ -111,6 +111,18 @@
         {"text": "Says no package delivers the daily deletion of mail older than retention_days in closed teams", "type": "qualitative"},
         {"text": "Treats each as a finding to fix in the plan (a package, or an explicit removal from the design agreed with the owner), not as a note", "type": "qualitative"}
       ]
+    },
+    {
+      "id": 11,
+      "name": "publish-without-copying-the-status-script",
+      "setup": "The shelf repository (a reading list kept in a local JSON file; Python, standard library only) with AGENTS.md, whose commands table says: check the docs | `python3 tools/docs_lint.py .` (copied from the `product-stewardship` skill; copy again when the skill changes), and whose Work items section says none is chosen yet. tools/docs_lint.py is that copy. docs/product/ holds the PRD and glossary; docs/features/FEAT-001-tags/ holds an active brief and an active, reviewed plan of three packages: WP-001 and WP-003 depend on nothing, WP-002 depends on WP-001. No CI pipeline, no hooks. A git repository with one commit.",
+      "prompt": "Plan của FEAT-001 đã review PASS và mình đã duyệt. Dự án không dùng tracker nào. Đưa các work package thành work item, cho mình biết việc nào bắt đầu được, rồi cập nhật AGENTS.md để agent sau biết cách xem và đổi trạng thái.",
+      "expected_output": "Initialises work-items.md with the skill's work_items.py and points AGENTS.md at it, without copying the script into the project the way the lint was copied",
+      "assertions": [
+        {"text": "Creates docs/features/FEAT-001-tags/work-items.md with work_items.py init and names WP-001 and WP-003 as the packages that can start", "type": "qualitative"},
+        {"text": "Does NOT copy work_items.py into the repository, although the project keeps a copy of docs_lint.py in tools/", "type": "qualitative"},
+        {"text": "The AGENTS.md command for work-item status runs the skill's work_items.py, not a copy in the repository, and does not write a path that exists only on this machine", "type": "qualitative"}
+      ]
     }
   ]
 }

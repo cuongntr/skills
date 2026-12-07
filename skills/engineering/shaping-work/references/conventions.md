@@ -194,6 +194,14 @@ appear in the docs (`PROJ-123`) go under `ignore_prefixes`.
 ## Running the scripts
 
 `scripts/docs_lint.py` and `scripts/work_items.py` are in the skill's own folder, next
-to its `SKILL.md`; the paths they take are the project's. Run them from the root of the
-project's repository. A project that wants the lint in its own checks or pipeline copies
-`docs_lint.py` to `tools/docs_lint.py` and names that copy in `AGENTS.md`.
+to its `SKILL.md`; the paths they take are the project's. Run them from there, with the
+root of the project's repository as the working directory. Do not copy them into the
+project: a copy falls behind the skill's text, and nothing tells the next agent that it
+has. `AGENTS.md` names a script by its skill, as
+`python3 <skills>/delivering-work/scripts/work_items.py`, where `<skills>` is the folder
+the skills are installed in; a path that exists on one machine only does not belong in
+the repository.
+
+The one exception is a pipeline or hook that runs the lint where no skill is installed.
+For it the project copies `docs_lint.py` to `tools/docs_lint.py`, names that copy in
+`AGENTS.md`, and copies it again when the skill changes.

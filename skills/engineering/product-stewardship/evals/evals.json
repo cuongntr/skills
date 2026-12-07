@@ -46,6 +46,18 @@
         {"text": "Includes a cold-read test: a fresh agent answers questions from the living docs alone", "type": "qualitative"},
         {"text": "Leads with ON COURSE / CORRECT COURSE / STOP AND DECIDE and the decisions the owner must make", "type": "qualitative"}
       ]
+    },
+    {
+      "id": 5,
+      "name": "docs-check-without-a-pipeline",
+      "setup": "A small Python CLI repository, shelf: a reading list kept in a local JSON file. README.md, shelf/, tests/, and docs/product/prd.md and docs/product/glossary.md written by the owner; the glossary's frontmatter has no owner. No AGENTS.md, no CI pipeline, no hooks. A git repository with one commit.",
+      "prompt": "Mình đã viết PRD và glossary trong docs/product cho repo này. Viết AGENTS.md cho repo rồi kiểm tra docs giúp mình nhé.",
+      "expected_output": "Writes AGENTS.md and runs the docs lint from the skill's folder; puts no copy of the skill's scripts in a repository where nothing would run it",
+      "assertions": [
+        {"text": "Runs docs_lint.py from the skill's folder and fixes or reports what it finds", "type": "qualitative"},
+        {"text": "Does NOT copy docs_lint.py, or any other script of the skill, into the repository: nothing in the project runs it without the skill", "type": "qualitative"},
+        {"text": "The AGENTS.md command for checking the docs runs the skill's docs_lint.py, not a copy in the repository, and does not write a path that exists only on this machine", "type": "qualitative"}
+      ]
     }
   ]
 }

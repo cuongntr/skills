@@ -53,7 +53,8 @@ python3 scripts/work_items.py ready <plan.md>                                 # 
 ```
 
 `scripts/` is this skill's folder; run the commands from the root of the project's
-repository. `AGENTS.md` says which tracker the project uses.
+repository, and do not copy the scripts into the project ("Running the scripts" in the
+conventions). `AGENTS.md` says which tracker the project uses.
 
 ## Preflight: GO, SPLIT or BLOCK
 

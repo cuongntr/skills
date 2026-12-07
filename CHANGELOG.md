@@ -7,6 +7,12 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.2.5 - 2026-12-07
+
+The scripts run from the skill's folder; a project no longer keeps copies of them. A copy falls behind the skill's text without anyone noticing: one project's copied `work_items.py` had no `log` command when the skill began to use it. `product-stewardship` step 8 no longer copies `docs_lint.py` into `tools/` by default, and its `AGENTS.md` template names `<skills>/product-stewardship/scripts/docs_lint.py`, where `<skills>` is the folder the skills are installed in. "Running the scripts" in `conventions.md` says not to copy the scripts, to name them by skill in `AGENTS.md` rather than by a path on one machine, and keeps one exception: a pipeline or hook that runs the lint where no skill is installed uses a copy in `tools/`, refreshed when the skill changes. `shaping-work` and `delivering-work` point to that section where they say where `scripts/` is. A project that already copied the scripts can delete the copies and change the commands in its `AGENTS.md`; nothing else depends on them.
+
+A/B, two runs per cell, on two new evals. `docs-check-without-a-pipeline` (`product-stewardship`): 0.2.4 Haiku 2/6, Opus 2/6 (every run copied the lint into `tools/`); this text Haiku 6/6, Opus 6/6. `publish-without-copying-the-status-script` (`shaping-work`, a project that already keeps a copied lint): 0.2.4 Haiku 6/6, Opus 2/6 (both Opus runs copied `work_items.py` "like `tools/docs_lint.py`"); this text 6/6 on both. The `shaping-work` sentence and the conventions section were tested together; `delivering-work` carries the same sentence and conventions.
+
 ## 0.2.4 - 2026-12-07
 
 `delivering-work`, "Rounds": the round after the second `SEND BACK` is named as the third and last, and what it sends back goes to the owner, not to "whoever accepts work". An agent that accepts its own work therefore no longer settles the open findings itself, by fixing again or by closing with a residual risk it accepted alone: it fixes nothing more and closes nothing until the owner chooses, for each finding, to fix it in the package, open a new work item, or accept the risk. `work_items.py log` says the same: on the second send-back that its code-errors get one last round, from the third on that every open finding goes to the owner.

@@ -86,8 +86,8 @@ replaced, the row is replaced; `git log -S"D-012"` finds the old one.
    Writing them before then is speculation that will be read as fact.
 7. **Roadmap** when there is more than one phase or feature to order.
 8. Run `python3 scripts/docs_lint.py <repo>` and fix what it reports (`scripts/` is
-   this skill's folder). Copy `docs_lint.py` to the project's `tools/` so that every
-   agent and the pipeline can run the same check; copy it again when the skill changes.
+   this skill's folder). Run it from there, not from a copy in the project; only a
+   pipeline that runs the lint needs a copy ("Running the scripts" in the conventions).
 
 ## AGENTS.md
 

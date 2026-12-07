@@ -13,7 +13,10 @@
 | build | `…` |
 | run the checks for what you touched | `…` |
 | run the full verification | `…` |
-| check the docs | `python3 tools/docs_lint.py .` |
+| check the docs | `python3 <skills>/product-stewardship/scripts/docs_lint.py .` |
+
+`<skills>` is the folder the skills are installed in. Run their scripts from there; a copy
+in this repository falls behind them.
 
 ## Work items
 
