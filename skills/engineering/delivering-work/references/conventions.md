@@ -88,7 +88,9 @@ document starts as `draft`.
 
 Three values for every document type. A reader who finds `archived` stops reading
 unless they came for history. Search results under `docs/features/` for a closed
-feature are history; the living docs hold what is true now.
+feature are history; the living docs hold what is true now. The lint checks only the
+frontmatter of an archived document, so history is never rewritten to fit these
+conventions.
 
 ## Identifiers
 
@@ -179,7 +181,8 @@ plan never carries status marks.
   "docs_root": "docs",
   "agents_md_max_bytes": 8192,
   "id_width": 3,
-  "extra_prefixes": ["ADR"],
+  "id_widths": {"R": 2},
+  "extra_prefixes": ["ADR", "R"],
   "ignore_prefixes": ["KEP"],
   "extra_types": ["runbook"],
   "ignore_paths": ["docs/research/archive"],
@@ -187,9 +190,11 @@ plan never carries status marks.
 }
 ```
 
-An existing repository keeps the identifiers it already has. Declare them under
-`extra_prefixes` and apply this document to new work. Keys of an external tracker that
-appear in the docs (`PROJ-123`) go under `ignore_prefixes`.
+An existing repository keeps the identifiers it already has: its tracker, its commits
+and its code cite them. Declare their prefixes under `extra_prefixes` and, where their
+width differs from `id_width`, under `id_widths`; apply this document to new work.
+Keys of an external tracker that appear in the docs (`PROJ-123`) go under
+`ignore_prefixes`.
 
 ## Running the scripts
 

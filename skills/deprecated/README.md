@@ -4,7 +4,7 @@ Skills that are no longer shipped or maintained. They are kept for reference and
 
 ## The Beads suite
 
-Replaced by the three loops in [`engineering/`](../engineering/README.md), which treat Beads as one tracker among several. Do not install both: they use different identifiers, statuses and document layouts. A project moving over keeps its identifiers by declaring them in `.docs-conventions.json` (see `shared/conventions.md`).
+Replaced by the three loops in [`engineering/`](../engineering/README.md), which treat Beads as one tracker among several. Do not install both: they use different identifiers, statuses and document layouts. A project moving over keeps its identifiers by declaring them in `.docs-conventions.json` (see `shared/conventions.md`); `product-stewardship` takes it over (its `references/adopting.md`).
 
 - **[feature-workflow](./feature-workflow/SKILL.md)**: Guide a feature from intake through design, planning, implementation and closure. Replaced by `shaping-work` and `delivering-work`.
 - **[reviewing-plan](./reviewing-plan/SKILL.md)**: Improve execution plans before task decomposition. Replaced by the independent review in `shaping-work`.

@@ -7,6 +7,28 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.2.8 - 2026-12-07
+
+`product-stewardship` takes over an existing repository. The new `references/adopting.md`, linked from `SKILL.md` and named in the description, says what stays as it is:
+- identifiers that the tracker, commits or code cite, declared in `.docs-conventions.json` instead of rewritten;
+- the code;
+- a feature still open in the tracker, kept under `ignore_paths` until it closes;
+- every file: nothing is moved, renamed or deleted; old documents are listed for the owner.
+
+It also gives the order of the work: read everything, fold back each closed feature and archive it by frontmatter only, write the living set as drafts, slim `AGENTS.md`, run the lint, and report the owner's decisions first.
+
+`docs_lint.py` checks only the frontmatter of an `archived` document, so history never has to be rewritten. A new `id_widths` key sets the width per prefix, for identifiers an existing repository already uses (`R-04`, `G-01`). `conventions.md` says both.
+
+Seen in one project built with the Beads suite: the lint reported 2,521 errors, and still about 1,990 after every override then available. On a copy, archiving 74 documents of closed features by frontmatter and declaring the old prefixes and widths left 150 errors, all of them in documents that become the living set.
+
+A/B on two new evals, two runs per cell, skill copies without evals, the lint and the text tested together:
+- `take-over-a-repository-built-under-another-process`:
+  - 0.2.7: Haiku 8/14, Opus 8/14. Every run renumbered cited identifiers (`R-04` to `REQ-004`, `AC-03` to `AC-003`; Opus also rewrote code comments to match), restructured the open feature, and deleted old documents.
+  - This text: Haiku 14/14, Opus 14/14.
+- `take-over-a-repository-with-scattered-docs`:
+  - 0.2.7: Haiku 10/14, Opus 12/14. Every run deleted old documents without the owner.
+  - This text: Haiku 13/14, Opus 14/14. One Haiku run still copied a task's status into the roadmap.
+
 ## 0.2.7 - 2026-12-07
 
 `delivering-work`: two new evals kept as regression checks, `checks-that-reach-the-change-and-do-not-wait-out-a-hang` and `a-check-the-change-makes-hang`. No skill text changes. In one project, verification time grew with each package as the test suite grew, and the most expensive waits were hung tests. A set of rules was tried for `references/verification.md` and dropped:

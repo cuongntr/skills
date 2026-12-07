@@ -17,6 +17,7 @@ DEFAULTS = {
     "docs_root": "docs",
     "agents_md_max_bytes": 8192,
     "id_width": 3,
+    "id_widths": {},
     "extra_prefixes": [],
     "ignore_prefixes": [],
     "extra_types": [],
@@ -72,6 +73,9 @@ def load_config(root):
         if unknown:
             raise SystemExit(f".docs-conventions.json: unknown keys {unknown}")
         cfg.update(user)
+    widths = cfg["id_widths"]
+    if not isinstance(widths, dict) or not all(isinstance(v, int) and v > 0 for v in widths.values()):
+        raise SystemExit(".docs-conventions.json: id_widths maps a prefix to a positive number of digits")
     return cfg
 
 
@@ -120,6 +124,10 @@ def lint(root):
     ignored = NOT_IDS | set(cfg["ignore_prefixes"])
     types = set(TYPES) | set(cfg["extra_types"])
     width = int(cfg["id_width"])
+
+    def width_of(prefix):
+        return int(cfg["id_widths"].get(prefix, width))
+
     docs = cfg["docs_root"].strip("/")
 
     agents = os.path.join(root, "AGENTS.md")
@@ -154,12 +162,12 @@ def lint(root):
         feature = None
         if len(parts) > 2 and parts[0] == docs and parts[1] == "features":
             m = FEATURE_DIR_RX.match(parts[2])
-            if m and len(m.group(1)) == width:
+            if m and len(m.group(1)) == width_of("FEAT"):
                 feature = "FEAT-" + m.group(1)
                 defs.setdefault(("project", feature), (rel, 1))
             elif len(parts) > 3:
                 rep.error(rel, 1, "feature-folder",
-                          f"feature folder '{parts[2]}' must be FEAT-{'N' * width}-<slug> in lower-case kebab")
+                          f"feature folder '{parts[2]}' must be FEAT-{'N' * width_of('FEAT')}-<slug> in lower-case kebab")
 
         fm, body = split_frontmatter(lines)
         if fm is None:
@@ -195,6 +203,9 @@ def lint(root):
                 defs.setdefault(("feature:" + feature, m.group(1)), (rel, 1))
             elif feature:
                 rep.error(rel, 1, "change-file", "change files are named CHG-NNN-<slug>.md")
+
+        if fm.get("status") == "archived":
+            continue  # history: only its frontmatter is checked, so it never has to be rewritten
 
         product_file = len(parts) > 2 and parts[1] == "product"
         # These files only cite identifiers: the status table, and a change that names what it affects.
@@ -244,7 +255,7 @@ def lint(root):
                 p, num = m.group(1), m.group(2)
                 if p in ignored:
                     continue
-                if m.start() in inline_defs and len(num) == width:
+                if m.start() in inline_defs and len(num) == width_of("AC"):
                     continue
                 tok = f"{p}-{num}"
                 if p not in prefixes:
@@ -252,9 +263,10 @@ def lint(root):
                         rep.error(rel, n, "id-prefix",
                                   f"'{tok}' uses an unregistered prefix; use a registered ID or a plain number")
                     continue
-                if len(num) != width:
-                    fix = f": {p}-{num.zfill(width)}" if len(num) < width else ""
-                    rep.error(rel, n, "id-width", f"'{tok}' must have {width} digits{fix}")
+                if len(num) != width_of(p):
+                    w = width_of(p)
+                    fix = f": {p}-{num.zfill(w)}" if len(num) < w else ""
+                    rep.error(rel, n, "id-width", f"'{tok}' must have {w} digits{fix}")
                     continue
                 if tok == def_id and m.start() == text.find(tok):
                     continue

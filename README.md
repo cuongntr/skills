@@ -31,7 +31,7 @@ Skills are grouped into buckets under `skills/`. Each bucket has a README listin
 
 In [`skills/engineering/`](skills/engineering/README.md).
 
-**The three loops**: one system at three time scales. Harness-neutral, model-neutral and tracker-neutral (Beads, Jira, Plane, another tracker, or a markdown file: see `shared/trackers.md`). In a new repository, start with `product-stewardship`.
+**The three loops**: one system at three time scales. Harness-neutral, model-neutral and tracker-neutral (Beads, Jira, Plane, another tracker, or a markdown file: see `shared/trackers.md`). In a new repository, or one you take over, start with `product-stewardship`.
 
 | Skill | Loop | Purpose |
 | --- | --- | --- |

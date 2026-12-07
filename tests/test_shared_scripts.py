@@ -130,6 +130,32 @@ class LintTests(unittest.TestCase):
         self.r.write("docs/y.md", FM.format(type="research", status="draft", extra="") + "| ADR-001 | old style |\n")
         self.assertEqual(self.r.codes(), [])
 
+    def test_an_adopted_repository_keeps_its_identifier_widths(self):
+        self.r.write("docs/product/prd.md", FM.format(type="product", status="draft", extra="") +
+                     "| R-04 | Import from the source |\n| G-01 | Find an owner in a minute |\n\nSee R-04, G-01.\n")
+        self.assertEqual(self.r.codes(), ["id-prefix", "id-width"])
+        self.r.write(".docs-conventions.json", json.dumps({"extra_prefixes": ["R"], "id_widths": {"R": 2, "G": 2}}))
+        self.assertEqual(self.r.codes(), [])
+        self.r.write("docs/x.md", FM.format(type="research", status="draft", extra="") + "See REQ-1 and G-001.\n")
+        self.assertEqual(self.r.codes(), ["id-width"])
+
+    def test_bad_id_widths_is_a_clean_error(self):
+        self.r.write(".docs-conventions.json", json.dumps({"id_widths": {"R": "two"}}))
+        code, out = run(LINT, self.r.root)
+        self.assertEqual(code, 1)
+        self.assertIn("id_widths", out)
+
+    def test_archived_document_is_checked_for_frontmatter_only(self):
+        body = "# Old design\n\n| D-01 | local choice |\n| WP-002 ← WP-001 | table |\n\nR-04, AC-3.\n\n## Lịch sử sửa đổi\n"
+        self.r.write("docs/features/FEAT-002-sync/design.md",
+                     FM.format(type="design", status="archived", extra="feature: FEAT-002\n") + body)
+        self.assertEqual(self.r.codes(), [])
+        self.r.write("docs/features/FEAT-002-sync/design.md",
+                     FM.format(type="design", status="active", extra="feature: FEAT-002\n") + body)
+        self.assertEqual(self.r.codes(), ["id-home", "id-prefix", "id-width", "revision-history"])
+        self.r.write("docs/features/FEAT-002-sync/design.md", "# Old design without frontmatter\n")
+        self.assertEqual(self.r.codes(), ["frontmatter"])
+
     def test_broken_override_file_is_a_clean_error(self):
         self.r.write(".docs-conventions.json", "{not json")
         code, out = run(LINT, self.r.root)

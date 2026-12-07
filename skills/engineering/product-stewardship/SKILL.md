@@ -1,6 +1,6 @@
 ---
 name: product-stewardship
-description: Set up and maintain the durable product layer of a repository that agents build over a long time - the product PRD (intent, goals, non-goals), glossary, architecture overview, invariants, decision register, roadmap and a small AGENTS.md. Use when starting a new product or repository, when asked to set up, restructure or clean up project docs or AGENTS.md, to record or revisit a decision, to check whether the product is still on course, to run a direction or context-health review, or when a finished feature must be folded back into the living docs.
+description: Set up and maintain the durable product layer of a repository that agents build over a long time - the product PRD (intent, goals, non-goals), glossary, architecture overview, invariants, decision register, roadmap and a small AGENTS.md. Use when starting a new product or repository, when taking over an existing repository to keep developing it, when asked to set up, restructure or clean up project docs or AGENTS.md, to record or revisit a decision, to check whether the product is still on course, to run a direction or context-health review, or when a finished feature must be folded back into the living docs.
 ---
 
 # Product Stewardship
@@ -88,6 +88,13 @@ replaced, the row is replaced; `git log -S"D-012"` finds the old one.
 8. Run `python3 scripts/docs_lint.py <repo>` and fix what it reports (`scripts/` is
    this skill's folder). Run it from there, not from a copy in the project; only a
    pipeline that runs the lint needs a copy ("Running the scripts" in the conventions).
+
+## Taking over a repository
+
+A repository that already has documents, a tracker or a history is taken over, not
+started. Read [references/adopting.md](references/adopting.md) before changing anything:
+it keeps working what already points into the repository, and orders the steps above for
+a product that exists.
 
 ## AGENTS.md
 
