@@ -7,10 +7,8 @@ description: Carry one ready work item through to done - check it against the re
 
 The task loop: one work item, from ready to done with evidence. It starts from what
 `shaping-work` published and ends by handing the result back to the product layer kept
-by `product-stewardship`.
-
-The same procedure serves one agent working alone and several agents with separate
-roles. Three functions exist either way:
+by `product-stewardship`. Three functions exist whether one agent does the work or
+several:
 
 | Function | Does | May be the same agent as |
 |---|---|---|
@@ -21,28 +19,24 @@ roles. Three functions exist either way:
 How your harness maps these to sessions, sub-agents or seats is its own business. The
 rule that does not bend: whoever checks must not be the context that wrote the change.
 
-Identifiers, the work-package format and file locations are in
-[references/conventions.md](references/conventions.md). Tracker commands are in
-[references/trackers.md](references/trackers.md).
+Read a reference when the step in hand needs it, not all of them up front:
+identifiers, the work-package format and file locations are in
+[references/conventions.md](references/conventions.md); the commands of the tracker
+`AGENTS.md` names are in [references/trackers.md](references/trackers.md).
 
 ## What you start from
 
 A work item is a pointer: `FEAT-NNN/WP-NNN`, an outcome, an acceptance, the plan
-section, and what to read. Open exactly that:
-
-1. the work package in `plan.md`;
-2. the sections named in its `reads`;
-3. the code it will change.
+section, and what to read. Open exactly that: the work package in `plan.md`, the
+sections named in its `reads`, and the code it will change. Explore more of the code as
+you go, but do not rebuild the task from old documents: anything with
+`status: archived` is history, not a description of the system. For what is true now,
+read the living docs.
 
 A request that `shaping-work` routed as direct has no plan. Then the request is the
 work item, its risk is `none`, and its acceptance is whatever the request says must be
 true afterwards; write that down in the item before starting. If the code shows that
 any risk applies after all, that is a BLOCK back to `shaping-work`, not a larger task.
-
-You will explore more of the code as you go, and you should. What you must not do is
-reconstruct the task from old documents: anything with `status: archived` is history,
-and a closed feature's design is not a description of the system. For what is true
-now, read the living docs.
 
 To pick the next item when none was named: take what the tracker reports as ready, or
 compute it from the plan:
@@ -54,43 +48,37 @@ python3 scripts/work_items.py ready <plan.md>                                 # 
 
 `scripts/` is this skill's folder; run the commands from the root of the project's
 repository, and do not copy the scripts into the project ("Running the scripts" in the
-conventions). `AGENTS.md` says which tracker the project uses.
+conventions).
 
 ## Preflight: GO, SPLIT or BLOCK
 
-Before changing anything, read the code the package touches and state three things:
-
-- **Outcome**: the one observable result, in a sentence.
-- **Proof**: the checks that will show it, and that would fail without your change.
-- **Way back**: how this is undone, or the named point after which it cannot be.
-
-Then decide:
+Before changing anything, read the code the package touches and state the **outcome**
+(the one observable result), the **proof** (the checks that will show it and would fail
+without your change) and the **way back** (how this is undone, or the named point after
+which it cannot be). Then decide:
 
 - **GO**: you can state all three, nothing is undecided, the dependencies are done.
-  Set the item to `doing` before the first change, so nobody else picks it up.
-- **SPLIT**: the package turns out to hold two outcomes that can be verified and
-  reverted separately, and the design is settled. Propose the split in the plan
-  (two packages in the fixed format), have whoever accepts work agree, publish the new
-  items, then continue with the first.
+  Set the item to `doing` before the first change.
+- **SPLIT**: the package holds two outcomes that can be verified and reverted
+  separately, and the design is settled. Propose the split in the plan (two packages in
+  the fixed format), have whoever accepts work agree, publish the new items, then
+  continue with the first.
 - **BLOCK**: a product, design or security question is open; the document and the code
-  contradict each other; or you cannot name the proof. Stop. Set the item to
-  `blocked`, say exactly what is missing and who can supply it.
-
-Do not guess past a BLOCK. A confident guess produces work that passes its own checks
-and is wrong, which is the most expensive result this loop can produce.
+  contradict each other; or you cannot name the proof. Stop without guessing. Set the
+  item to `blocked` and record the blocking block of
+  [templates/evidence.md](templates/evidence.md): exactly what is missing, who can
+  supply it, and its cause label from "Accept and close".
 
 ## Implement
 
-Stay inside the package. Something else that needs fixing becomes a new work item
-("Work that is not in a plan" in the tracker reference), not a wider change. Follow the project's conventions in `AGENTS.md`. A choice that is local
-and reversible is yours to make and belongs in the code and commit; a choice that is
-structural goes back as a BLOCK or a proposed decision.
+Stay inside the package: something else that needs fixing becomes a new work item
+("Work that is not in a plan" in the tracker reference). Follow the project's
+conventions in `AGENTS.md`. A local, reversible choice is yours and belongs in the code
+and commit; a structural one goes back as a BLOCK or a proposed decision.
 
 ## Verify in proportion to risk
 
-Waiting for checks is, measured, the largest part of an item's elapsed time, and it
-grows as the project grows. Spend it where it buys certainty. The tiers and which one
-a package gets from its `risk` are in
+The tiers, and which one a package gets from its `risk`, are in
 [references/verification.md](references/verification.md). In short:
 
 - while working: the checks for what you touched, as often as you like;
@@ -102,13 +90,12 @@ a package gets from its `risk` are in
 
 ## Hand back with evidence
 
-An item is not done because you say so. Hand back the block in
-[templates/evidence.md](templates/evidence.md): the commit, the tree, what was run and
-its result, which acceptance criteria pass and what shows it. A test counts as
-evidence only if it has been seen failing; see "What counts as evidence" in
-[references/verification.md](references/verification.md). Put it in a comment on the
-work item, or with no tracker, append it with `work_items.py log`. Then set the item
-to `review`. Whoever accepts reads the evidence and the diff, not your summary.
+Hand back the block in [templates/evidence.md](templates/evidence.md): the commit, the
+tree, what was run and its result, which acceptance criteria pass and what shows it. A
+test counts as evidence only if it has been seen failing; see "What counts as evidence"
+in [references/verification.md](references/verification.md). Put it in a comment on the
+work item, or with no tracker, append it with `work_items.py log`. Then set the item to
+`review`. Whoever accepts reads the evidence and the diff, not your summary.
 
 ## Independent check
 
@@ -173,17 +160,8 @@ A lesson is fixed where it can prevent the next mistake. It is not appended to
 
 ## Several items at once
 
-Items with no dependency between them may be in progress together. Then:
-
-- Each item has its own working tree and branch, started from the integration branch
-  once its dependencies are integrated there. Two implementers in one working tree
-  make the tree hash and every check result unattributable.
-- An item is claimed, which sets it to `doing`, when it is picked: before preflight,
-  not at GO, and where every implementer reads status from
-  ([references/trackers.md](references/trackers.md)). If the claim shows someone else
-  has it, take the next one.
-- Changes to `plan.md` (a SPLIT, an added package) are made on the integration branch
-  by whoever accepts work, not on an item's branch.
+Before a second item is in progress alongside another, follow
+[references/parallel-work.md](references/parallel-work.md).
 
 ## Close the feature
 

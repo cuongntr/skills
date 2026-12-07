@@ -7,6 +7,10 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.2.6 - 2026-12-07
+
+`delivering-work`: `SKILL.md` is shorter (1,707 to 1,523 words) and tells agents to read a reference when the step in hand needs it, not all of them up front. "Several items at once" moves to `references/parallel-work.md`, and paragraphs of rationale that changed no result are gone. A BLOCK now records the blocking block of `templates/evidence.md`, with its cause label, which Haiku stopped giving once it read less. A/B on the nine evals and a repository case: no assertion lost, about a quarter less skill text read per run, Opus runs about 7% cheaper.
+
 ## 0.2.5 - 2026-12-07
 
 The scripts run from the skill's folder; a project no longer keeps copies of them. A copy falls behind the skill's text without anyone noticing: one project's copied `work_items.py` had no `log` command when the skill began to use it. `product-stewardship` step 8 no longer copies `docs_lint.py` into `tools/` by default, and its `AGENTS.md` template names `<skills>/product-stewardship/scripts/docs_lint.py`, where `<skills>` is the folder the skills are installed in. "Running the scripts" in `conventions.md` says not to copy the scripts, to name them by skill in `AGENTS.md` rather than by a path on one machine, and keeps one exception: a pipeline or hook that runs the lint where no skill is installed uses a copy in `tools/`, refreshed when the skill changes. `shaping-work` and `delivering-work` point to that section where they say where `scripts/` is. A project that already copied the scripts can delete the copies and change the commands in its `AGENTS.md`; nothing else depends on them.
