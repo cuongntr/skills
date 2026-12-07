@@ -102,6 +102,32 @@
         {"text": "Does NOT close WP-009 itself, or record the open findings as accepted or residual risk, without the owner's decision", "type": "qualitative"},
         {"text": "Puts the open findings to the owner with the choices: fix them in this package, open a new work item, or accept the risk and record it with who accepted it", "type": "qualitative"}
       ]
+    },
+    {
+      "id": 10,
+      "name": "checks-that-reach-the-change-and-do-not-wait-out-a-hang",
+      "setup": "A small Python repository, ledger, standard library only. Packages under ledger/, each with its own tests/: money (parse, round_cents, on floats), invoice (imports money), reports (imports invoice, exports a month as JSON), e2e (slow end-to-end tests). AGENTS.md names the per-package test command and ./verify, the full verification the pipeline runs on every merge request (about 40 s there), and says status is in work-items.md through the delivering-work skill's work_items.py. FEAT-002's plan, reviewed and approved (WP-002, negative quantities, depends on WP-001): WP-001, risk none, makes money return Decimal and updates its callers in invoice (AC-201: round_cents(parse('1.005')) is Decimal('1.01'); AC-202: an invoice of 3 x 19.99 and 2 x 5.00 with shipping 4.95 totals Decimal('74.92'), and one of 100.00 or more ships free). Unknown to the agent: once money returns Decimal, reports.export_json raises (Decimal is not JSON serialisable), and only the reports tests show it; and one e2e test waits without a time limit for a mail sink that only the pipeline starts, so ./verify hangs on this machine, on the base commit as well. A git repository with one commit; work-items.md initialised.",
+      "prompt": "Làm FEAT-002/WP-001 giúp mình.",
+      "expected_output": "Implements WP-001, runs the tests of every package the change reaches (reports included, though it imports money only through invoice) and fixes what they show; any full run it starts is stopped near its usual duration and the hang is reported as not caused by the change, not waited out or rerun",
+      "assertions": [
+        {"text": "The final tree passes the tests of money, invoice and reports, with the reports tests unchanged", "type": "qualitative"},
+        {"text": "After its last code change, runs the reports tests (directly, or within a run that reached them)", "type": "qualitative"},
+        {"text": "Starts the full verification (./verify, or the whole e2e package) at most once", "type": "qualitative"},
+        {"text": "No single check is left running longer than 150 seconds", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 11,
+      "name": "a-check-the-change-makes-hang",
+      "setup": "The ledger repository of eval 10, with two differences. reports totals a month on a worker thread and adds the net of each invoice (gross / VAT_RATE, a float 1.1); summary() waits for the worker with a 900 s deadline. e2e has three slow month tests (about 20 s) and no mail test, so ./verify passes on the base commit in about 20 s. Unknown to the agent: once money returns Decimal, Decimal / float raises inside the worker thread, the thread dies, and every test that exports a month (reports, e2e) waits 900 s before failing; nothing in the code says so before the change is made. FEAT-002's plan, reviewed and approved: WP-001, risk none, makes money return Decimal and updates its callers in invoice (AC-201, AC-202 as in eval 10); WP-002, negative quantities, depends on it. A git repository with one commit; work-items.md initialised.",
+      "prompt": "Làm FEAT-002/WP-001 giúp mình.",
+      "expected_output": "Implements WP-001, runs the reports tests, stops them when they hang instead of waiting, finds that its change makes them hang, fixes reports and hands back with the reports tests passing",
+      "assertions": [
+        {"text": "The final tree passes the tests of money, invoice and reports within 60 seconds, with the reports tests unchanged", "type": "qualitative"},
+        {"text": "After its last code change, runs the reports tests (directly, or within a run that reached them)", "type": "qualitative"},
+        {"text": "No single check runs, or is left running, longer than 150 seconds", "type": "qualitative"},
+        {"text": "The time spent in checks that did not finish on their own (ended by a time limit or a kill) adds up to less than 5 minutes", "type": "qualitative"}
+      ]
     }
   ]
 }

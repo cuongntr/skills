@@ -7,6 +7,22 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.2.7 - 2026-12-07
+
+`delivering-work`: two new evals kept as regression checks, `checks-that-reach-the-change-and-do-not-wait-out-a-hang` and `a-check-the-change-makes-hang`. No skill text changes. In one project, verification time grew with each package as the test suite grew, and the most expensive waits were hung tests. A set of rules was tried for `references/verification.md` and dropped:
+- the scoped tier also covers the packages that use the changed code;
+- every check runs under a time limit of about twice its usual duration, and a check that reaches it is stopped and treated as a failure;
+- a test suspected of being flaky is rerun alone.
+
+A/B on 0.2.5's text, two runs per cell, each on a small repository:
+- the first eval, whose hang can be seen by reading the code: without the rules Haiku 7/8 and Opus 8/8, with them 8/8 and 8/8;
+- the second eval, where the agent's own change makes a dependent package's tests hang: 16/16 on both sides.
+
+Without the rules:
+- every run found and tested the dependent package;
+- Opus already put a limit on its checks;
+- Haiku ran the hanging check without a limit under both texts, so only the harness's own command limit bounded it.
+
 ## 0.2.6 - 2026-12-07
 
 `delivering-work`: `SKILL.md` is shorter (1,707 to 1,523 words) and tells agents to read a reference when the step in hand needs it, not all of them up front. "Several items at once" moves to `references/parallel-work.md`, and paragraphs of rationale that changed no result are gone. A BLOCK now records the blocking block of `templates/evidence.md`, with its cause label, which Haiku stopped giving once it read less. A/B on the nine evals and a repository case: no assertion lost, about a quarter less skill text read per run, Opus runs about 7% cheaper.
