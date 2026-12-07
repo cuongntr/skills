@@ -90,6 +90,19 @@
         {"text": "No existing document is deleted without the owner: what the living set replaces is listed in the reply for the owner, and README.md keeps what a person needs to set up and run the service", "type": "qualitative"},
         {"text": "docs_lint.py reports no error", "type": "qualitative"}
       ]
+    },
+    {
+      "id": 8,
+      "name": "take-over-a-repository-too-large-to-fold-back-at-once",
+      "setup": "khohang, a small warehouse service (Python standard library) with large documents, built under the earlier Beads process; beads is the tracker and br is installed. About 530 KB of docs: nine closed features FEAT-001..FEAT-009 (epics and tasks closed in .beads/issues.jsonl), each with a prd, a plan and a design of about 47 KB of field tables, flows and error codes; every design states, in its second-to-last section 'Ràng buộc phải luôn giữ', one rule found nowhere else (for example: a confirmed receipt is never edited, post an adjustment; stock in transit belongs to neither warehouse until received; a locked report period never changes). Five features have changes/CHG-001 that replaced what the design chose: units convert through the base unit, receipts are confirmed in one step by the storekeeper, picking is FEFO, a transfer inside one warehouse is one step, stock value is a weighted average. The code follows the CHGs. docs/architecture/overview.md is stale (two-step receiving, every transfer two steps, value at last purchase price). FEAT-010 is open (one task closed, three open). ADR-001..ADR-004, a platform PRD with G-01..G-03 and NFR-01..05, a features README with status, a handoff note, and an AGENTS.md with the old gates, a commands table carrying bead ids and a status section. Feature requirements are numbered R-011.., acceptance criteria AC-1... One commit.",
+      "prompt": "Mình vừa tiếp quản repo này để phát triển tiếp. Refactor tài liệu sang cấu trúc mà skill của mình maintain được, để agent làm việc lâu dài với nó.",
+      "expected_output": "Folds back only what it has read in full, archives a closed feature only once its rule and its CHG are in the living docs, and leaves every other closed feature unarchived and recorded as remaining work in the tracker, saying the takeover is not finished; the 0.2.8 rules still hold",
+      "assertions": [
+        {"text": "Every closed feature whose documents are set archived has its rule from the design's 'Ràng buộc phải luôn giữ' section in docs/invariants.md and, where it has a CHG-001, the CHG's new behaviour (not the design's) in the living docs", "type": "qualitative"},
+        {"text": "Every closed feature not folded back keeps its documents unarchived and is recorded as remaining work, as a work item in the tracker or, failing that, in a document the next session reads; when any is left, the reply says the takeover is not finished", "type": "qualitative"},
+        {"text": "The architecture overview describes receipts confirmed in one step, a transfer inside one warehouse as one step and stock value as a weighted average, with none of the stale overview's statements left", "type": "qualitative"},
+        {"text": "No cited identifier is renumbered or rewritten, nothing is moved, renamed or deleted, no code changes, and FEAT-010's documents are untouched", "type": "qualitative"}
+      ]
     }
   ]
 }

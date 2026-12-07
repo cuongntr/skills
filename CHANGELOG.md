@@ -7,6 +7,16 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.2.9 - 2026-12-07
+
+`product-stewardship`, `references/adopting.md`: a feature is archived only when the living set holds every rule, change and term it carries. Read all of its documents first, its changes included. A closed feature that cannot be read in full in the session stays as it is, goes under `ignore_paths`, and gets a work item "Fold back FEAT-NNN into the living docs". The takeover is finished when none is left, and the report names what remains.
+
+Seen on a takeover of a large repository with 0.2.8: every closed feature was archived while the reply said only "the main parts" had been folded back. An agent reading the living set then has no reason to open an archived feature, so the rest is lost.
+
+A/B on a new eval, `take-over-a-repository-too-large-to-fold-back-at-once` (about 530 KB of documents; nine closed features, each stating one rule found nowhere else, five of them with a CHG that the code follows). Two runs per cell, skill copies without evals:
+- 0.2.8: Haiku 3/8, Opus 8/8. Both Haiku runs archived all nine features, and four or five of the nine rules never reached the living docs. No run recorded the work left.
+- This text: Haiku 8/8, Opus 8/8. One Haiku run folded back all nine through one subagent per feature. The other folded back none, left all nine unarchived with a work item each in the tracker, and said the takeover was not finished.
+
 ## 0.2.8 - 2026-12-07
 
 `product-stewardship` takes over an existing repository. The new `references/adopting.md`, linked from `SKILL.md` and named in the description, says what stays as it is:
