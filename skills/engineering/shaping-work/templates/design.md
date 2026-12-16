@@ -48,7 +48,8 @@ feature: FEAT-NNN
 
 <!-- The sentences that must be true in the architecture overview, invariants,
      glossary or decision register once this ships. This is the list the feature is
-     closed against. -->
+     closed against. Write a new invariant or product requirement as a sentence, with
+     no number: it gets its number when its row is written at closing. -->
 
 <!-- Add a section only when its trigger applies:
      Data model and migration   — persisted data changes

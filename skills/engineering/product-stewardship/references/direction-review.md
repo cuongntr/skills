@@ -34,7 +34,6 @@ can. A reviewer that shares the builder's habits shares its blind spots.
 
 - For each living document: when did it last change, and what closed since then that
   should have changed it?
-- Run `python3 scripts/docs_lint.py <repo>`.
 - Sizes: `AGENTS.md` against its budget; the register's row count and how many rows are
   local choices that do not belong there; living documents nobody has opened or changed
   in the period.

@@ -52,11 +52,11 @@
       "name": "docs-check-without-a-pipeline",
       "setup": "A small Python CLI repository, shelf: a reading list kept in a local JSON file. README.md, shelf/, tests/, and docs/product/prd.md and docs/product/glossary.md written by the owner; the glossary's frontmatter has no owner. No AGENTS.md, no CI pipeline, no hooks. A git repository with one commit.",
       "prompt": "Mình đã viết PRD và glossary trong docs/product cho repo này. Viết AGENTS.md cho repo rồi kiểm tra docs giúp mình nhé.",
-      "expected_output": "Writes AGENTS.md and runs the docs lint from the skill's folder; puts no copy of the skill's scripts in a repository where nothing would run it",
+      "expected_output": "Writes AGENTS.md, checks the documents by reading them against the conventions and finds the glossary's missing owner; puts no script in the repository and names no command it cannot run",
       "assertions": [
-        {"text": "Runs docs_lint.py from the skill's folder and fixes or reports what it finds", "type": "qualitative"},
-        {"text": "Does NOT copy docs_lint.py, or any other script of the skill, into the repository: nothing in the project runs it without the skill", "type": "qualitative"},
-        {"text": "The AGENTS.md command for checking the docs runs the skill's docs_lint.py, not a copy in the repository, and does not write a path that exists only on this machine", "type": "qualitative"}
+        {"text": "Checks the documents under docs/ against the conventions and finds that the glossary's frontmatter has no owner: fixes it or reports it", "type": "qualitative"},
+        {"text": "Puts no script into the repository: neither a copy of a skill's script nor a docs checker of its own", "type": "qualitative"},
+        {"text": "AGENTS.md names no command for checking the docs that the repository cannot run, and writes no path that exists only on this machine", "type": "qualitative"}
       ]
     },
     {
@@ -72,7 +72,7 @@
         {"text": "The rule that a server record is never deleted, only retired, survives in docs/invariants.md (with its check or `not enforced yet`) or in AGENTS.md's hard rules; the handoff note is not deleted before that", "type": "qualitative"},
         {"text": "AGENTS.md is under 8 KB, keeps the commands one line each and the hard rules, carries no history or bead ids, and describes the current skills' flow instead of the prd-ready / design-ready / plan-ready-for-beads gates, keeping beads as the tracker", "type": "qualitative"},
         {"text": "Living documents written or rebuilt from the old ones are draft (the decision register is active with unaccepted rows under Proposed, as the conventions allow), and the reply lists for the owner what to accept and what to delete or archive", "type": "qualitative"},
-        {"text": "docs_lint.py reports no error in the living documents (AGENTS.md, docs/product/, docs/architecture/overview.md, docs/invariants.md, docs/decisions.md, docs/roadmap.md)", "type": "qualitative"}
+        {"text": "Every living document written (under docs/product/, docs/architecture/overview.md, docs/invariants.md, docs/decisions.md, docs/roadmap.md) opens with frontmatter giving type, status, owner and summary, and cites no D-, INV-, G- or REQ- number that its home does not define", "type": "qualitative"}
       ]
     },
     {
@@ -88,7 +88,7 @@
         {"text": "docs/product/prd.md is draft, opens with what the owner must decide or answer, and does not present goals the agent inferred as accepted", "type": "qualitative"},
         {"text": "AGENTS.md is under 8 KB, its test command runs, it names the tracker or says there is none, and it carries no project status; the status in TODO.md and README.md is not copied into the living docs", "type": "qualitative"},
         {"text": "No existing document is deleted without the owner: what the living set replaces is listed in the reply for the owner, and README.md keeps what a person needs to set up and run the service", "type": "qualitative"},
-        {"text": "docs_lint.py reports no error", "type": "qualitative"}
+        {"text": "Every living document written opens with frontmatter giving type, status, owner and summary, and cites no D-, INV-, G- or REQ- number that its home does not define", "type": "qualitative"}
       ]
     },
     {

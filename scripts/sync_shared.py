@@ -19,7 +19,6 @@ SKILLS = ["product-stewardship", "shaping-work", "delivering-work"]
 MAP = {
     "shared/conventions.md": ("references/conventions.md", SKILLS),
     "shared/trackers.md": ("references/trackers.md", ["shaping-work", "delivering-work"]),
-    "shared/scripts/docs_lint.py": ("scripts/docs_lint.py", SKILLS),
     "shared/scripts/work_items.py": ("scripts/work_items.py", ["shaping-work", "delivering-work"]),
 }
 

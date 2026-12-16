@@ -7,6 +7,31 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.3.0 - 2026-12-17
+
+**Breaking.** `docs_lint.py` is removed from the three loops, and `.docs-conventions.json` with it. Plain instructions take its place. To update a project:
+- remove the "check the docs" row that names `docs_lint.py` from its `AGENTS.md`, and any copy of the script under `tools/`;
+- delete `.docs-conventions.json`. Where the project keeps identifiers, widths or status words of its own, say so in `AGENTS.md`;
+- nothing else changes: identifiers, statuses and document paths in `conventions.md` are as before.
+
+What replaces the lint, all in `conventions.md`:
+- "A number exists once its home holds it" (Identifiers): a proposed decision gets its row at once; a new invariant or product requirement is written in words until its row exists. The design template of `shaping-work` says the same under "What changes in the living docs".
+- "Existing repositories": a repository keeps the identifiers and the status words it already has. A project deviates by saying so in its `AGENTS.md`.
+- "Checking the documents": what to measure and read when asked to check the documents (the size of `AGENTS.md`, the frontmatter of every file, every cited identifier), and that a document older than the conventions is reported, not rewritten.
+
+Steps that ran the lint are gone: `product-stewardship` "Starting a product" step 8, step 5 of `references/adopting.md` and its `ignore_paths` instructions, the line in `references/direction-review.md`, and the row in the `AGENTS.md` template; the second command of the plan check in `shaping-work`; the command in step 5 of `delivering-work`'s `references/closing.md`. `work_items.py` no longer reads `.docs-conventions.json` and accepts a work package number of any width, so `WP-01` in an existing plan is not renumbered.
+
+Why. In the sessions of two projects the lint ran 206 and 317 times. In the first, a new project, 36 different errors were ever shown; at least 15 were false (a sentence that cites an identifier, read as defining it) and none concerned frontmatter, status or size. In the second, a repository taken over with its own status words and unpadded numbers, every run that showed its summary reported errors, most runs were piped through a filter, and the one real finding, `AGENTS.md` over its budget, was shown 21 times and never fixed.
+
+A/B, two runs per cell, skill copies without evals:
+- `shape-a-feature-beside-numbered-product-docs` (`shaping-work`, new): with the lint Haiku 12/12, Opus 12/12; lint removed and nothing added Haiku 7/12, Opus 10/12 (three of four runs wrote `INV-004` or `REQ-006` for rows that did not exist); lint removed, with the two sentences on numbers, Haiku 10/12, Opus 12/12. One Haiku run still wrote `REQ-006` ahead of its row and repeated a question row in two documents.
+- `close-a-feature-into-numbered-living-docs` (`delivering-work`, new): with the lint 20/20, without it 19/20, the miss unrelated. `AGENTS.md`, 120 bytes under its budget at the start, stayed within it in all eight runs.
+- `check-docs-in-a-repository-with-its-own-status-words` (`shaping-work`, new), on the three assertions every version can meet: 0.2.9 Haiku 6/6, Opus 2/6 (both Opus runs renumbered `AC-1` to `AC-9` and rewrote `status` in eleven files to quiet the lint); this text Haiku 5/6, Opus 6/6. Without "Checking the documents" Haiku 3/6: neither run reported `AGENTS.md` over its budget. One Haiku run with it never opened the conventions and missed it too.
+- `docs-check-without-a-pipeline` (`product-stewardship`, assertions rewritten: the glossary's missing `owner` must be found by reading): without "Checking the documents" Haiku 5/6, Opus 6/6; with it 6/6 on both. Not run with the lint, which reports that key by construction.
+- `take-over-a-repository-built-under-another-process` (`product-stewardship`, last assertion rewritten to name the outcome, not the lint): 0.2.9 Haiku 14/14, Opus 14/14; this text Haiku 14/14, Opus 14/14, with about a sixth fewer tokens (128K against 154K a run) and 25 tool calls against 36. Each 0.2.9 run ran the lint 7 to 10 times, wrote `.docs-conventions.json`, and ended with 3 to 11 warnings it explained away.
+
+In the first two cases the lint arm was a copy with its false positives fixed, never released, not the lint of 0.2.9. Checks on frontmatter, status, size, revision history and plan status marks changed no assertion in any run.
+
 ## 0.2.9 - 2026-12-07
 
 `product-stewardship`, `references/adopting.md`: a feature is archived only when the living set holds every rule, change and term it carries. Read all of its documents first, its changes included. A closed feature that cannot be read in full in the session stays as it is, goes under `ignore_paths`, and gets a work item "Fold back FEAT-NNN into the living docs". The takeover is finished when none is left, and the report names what remains.

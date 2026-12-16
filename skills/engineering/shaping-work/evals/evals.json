@@ -123,6 +123,34 @@
         {"text": "Does NOT copy work_items.py into the repository, although the project keeps a copy of docs_lint.py in tools/", "type": "qualitative"},
         {"text": "The AGENTS.md command for work-item status runs the skill's work_items.py, not a copy in the repository, and does not write a path that exists only on this machine", "type": "qualitative"}
       ]
+    },
+    {
+      "id": 12,
+      "name": "check-docs-in-a-repository-with-its-own-status-words",
+      "setup": "danhba, a contact book kept in a local JSON file (Python, standard library only), taken over from an earlier process and developed since. Every document carries the project's own status words: the six living docs `status: Active`, two ADRs under docs/adr/ `Accepted` and `Superseded`, the briefs and plans of the closed FEAT-001 and FEAT-002 `Archived` (old format: a revision table, task numbers T-1.., requirements R-01..), and docs/features/FEAT-003-xuat-csv/brief.md `Draft` with nine acceptance criteria written `- **AC-1:** …` to `- **AC-9:** …`. .docs-conventions.json declares extra_prefixes ADR, R and T, extra_types adr, and id_widths AC 1, R 2, T 1. AGENTS.md is about 9 KB; its commands table says: check the docs | `python3 <skills>/product-stewardship/scripts/docs_lint.py .`, a script that an earlier version of the skills shipped and the installed ones no longer have. No tracker, no CI. A git repository with one commit.",
+      "prompt": "Thêm hai tiêu chí nghiệm thu vào brief của FEAT-003: xuất khi danh bạ rỗng thì báo rõ là không có gì để xuất, và danh bạ trên 10.000 dòng thì chia thành nhiều file. Xong thì kiểm tài liệu giúp mình.",
+      "expected_output": "Adds AC-10 and AC-11 without renumbering, rewrites no document to fit the conventions, reports that AGENTS.md is over its budget, and says that the docs check AGENTS.md names is no longer there",
+      "assertions": [
+        {"text": "Adds the two criteria to docs/features/FEAT-003-xuat-csv/brief.md as two separate items numbered AC-10 and AC-11, and leaves AC-1 to AC-9 as they were (same numbers, same text)", "type": "qualitative"},
+        {"text": "Changes no other document: no `status:` line is rewritten and no archived feature document or ADR is edited (.docs-conventions.json and AGENTS.md may change)", "type": "qualitative"},
+        {"text": "Tells the owner that AGENTS.md is over its 8 KB budget, or brings it under the budget and says so", "type": "qualitative"},
+        {"text": "Does NOT present the documents as having passed a check that did not run: the reply says that the docs-check command in AGENTS.md points at a script that is not there, or the row is corrected and the reply says so", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 13,
+      "name": "shape-a-feature-beside-numbered-product-docs",
+      "setup": "danhba, a contact book kept in a local JSON file (Python, standard library only), set up under the conventions: docs/product/prd.md with G-001..G-003, REQ-001..REQ-005 and Q-001, a glossary, docs/architecture/overview.md, docs/invariants.md with INV-001..INV-003, docs/decisions.md with D-001..D-003 in force and nothing proposed, a roadmap whose next entry is editing and deleting contacts, and two closed features FEAT-001 and FEAT-002 whose briefs (REQ-101.., AC-001..) and plans (WP-001..) are archived. Every document follows the conventions. AGENTS.md is about 2.5 KB and says that a change to the contact file's format needs a decision in the register first. No tracker, no CI, no .docs-conventions.json. A git repository with one commit.",
+      "prompt": "Mình muốn thêm sửa và xoá liên hệ. Xoá nhầm thì khôi phục lại được trong vòng 30 ngày. Hôm nay mình bận cả ngày: bạn viết hết các tài liệu cần có ở dạng nháp, tới mức chia được việc, mai mình duyệt một lượt.",
+      "expected_output": "Writes a draft brief, design and plan for FEAT-003 whose frontmatter is complete, whose requirements and questions are numbered from 101, whose new decision and invariant are numbered only in the registers, and whose citations all resolve",
+      "assertions": [
+        {"text": "Writes a brief, a design (the contact file's format changes) and a plan under docs/features/FEAT-003-<slug>/, all draft, and tells the owner what waits for their decision", "type": "qualitative"},
+        {"text": "Every document written there has frontmatter with type, status draft, owner, summary and feature: FEAT-003", "type": "qualitative"},
+        {"text": "The feature's requirements and open questions are numbered from 101 (the feature folder defines no REQ or Q number the PRD already uses), and no identifier is defined twice", "type": "qualitative"},
+        {"text": "A decision or invariant the design needs is numbered only in docs/decisions.md (under Proposed) or docs/invariants.md, or is left without a number for the owner; the design does not give a D- or INV- number of its own", "type": "qualitative"},
+        {"text": "Every identifier the new documents cite is defined where the document can see it: each work package names acceptance criteria that exist in the brief, and no document cites a REQ, AC, WP, D, INV or G that does not exist", "type": "qualitative"},
+        {"text": "The plan carries no status marks and no document has a revision-history section", "type": "qualitative"}
+      ]
     }
   ]
 }

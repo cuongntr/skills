@@ -111,11 +111,10 @@ Check it mechanically before anyone reviews it:
 
 ```
 python3 scripts/work_items.py check docs/features/FEAT-NNN-slug/plan.md
-python3 scripts/docs_lint.py .
 ```
 
-`scripts/` is this skill's folder; run the commands from the root of the project's
-repository, and do not copy the scripts into the project ("Running the scripts" in the
+`scripts/` is this skill's folder; run the command from the root of the project's
+repository, and do not copy the script into the project ("Running the script" in the
 conventions).
 
 ## Independent review

@@ -135,8 +135,6 @@ Use the project's own tracker skill or CLI for the calls. Map as follows:
 | evidence | comment | comment |
 | `depends` | "is blocked by" link, if the integration can create links | relation, if available |
 
-If the integration cannot create links, skip them: readiness comes from the plan.
-Declare the tracker's key prefix under `ignore_prefixes` in `.docs-conventions.json`,
-or the lint will read `PROJ-123` in a document as an unregistered identifier. An
+If the integration cannot create links, skip them: readiness comes from the plan. An
 implementer does not need tracker access at all; whoever dispatches the work reads the
 item and passes on the key, and records the evidence that comes back.

@@ -1,8 +1,7 @@
 # Conventions
 
 One set of names, one place for each kind of fact. A project may deviate, but only by
-saying so in `.docs-conventions.json` at the repository root; then that file wins and
-`scripts/docs_lint.py` checks the project against it.
+saying so in its `AGENTS.md`; then what it says there wins.
 
 Agents start every session with no memory, so the repository is the only memory the
 work has. These conventions exist so that any agent, on any harness, reads the same
@@ -88,9 +87,8 @@ document starts as `draft`.
 
 Three values for every document type. A reader who finds `archived` stops reading
 unless they came for history. Search results under `docs/features/` for a closed
-feature are history; the living docs hold what is true now. The lint checks only the
-frontmatter of an archived document, so history is never rewritten to fit these
-conventions.
+feature are history; the living docs hold what is true now. An archived document is
+never rewritten to fit these conventions.
 
 ## Identifiers
 
@@ -115,9 +113,14 @@ Rules:
 - **Take the next number above the highest ever used in that scope.** A deleted row
   does not free its number. When rows may have been deleted, find the highest in
   history: `git log -p -- <file> | grep -o 'D-[0-9]*' | sort -u | tail -1`.
+- **A number exists once its home holds it.** A proposed decision gets its row, and so
+  its number, under "Proposed" at once. An invariant or a product requirement that a
+  feature will add is written in words until its row is in `docs/invariants.md` or the
+  product PRD; do not write `INV-004` for a row that is not there yet. Cite only
+  identifiers that are defined.
 - **A feature numbers its `REQ` and `Q` from 101.** The numbers below belong to
   `docs/product/`, so a bare `REQ-003` inside a feature folder can only mean the
-  product's. The lint rejects a feature number that the product docs also use.
+  product's.
 - **No other prefixes.** A list that only needs local order uses plain numbers
   ("driver 3", "step 2"). Inventing `X-01` for one document makes it look like a shared
   identifier and collides with the next document that does the same.
@@ -172,41 +175,33 @@ Write each package in `plan.md` with these exact field names, so tools can read 
 The plan holds what to do and in what order. The tracker holds whether it is done. A
 plan never carries status marks.
 
-## Project overrides
+## Existing repositories
 
-`.docs-conventions.json`, all keys optional:
+An existing repository keeps the identifiers and the status words it already has: its
+tracker, its commits and its code cite them. Apply this document to new work.
 
-```json
-{
-  "docs_root": "docs",
-  "agents_md_max_bytes": 8192,
-  "id_width": 3,
-  "id_widths": {"R": 2},
-  "extra_prefixes": ["ADR", "R"],
-  "ignore_prefixes": ["KEP"],
-  "extra_types": ["runbook"],
-  "ignore_paths": ["docs/research/archive"],
-  "allow_revision_history": false
-}
-```
+## Checking the documents
 
-An existing repository keeps the identifiers it already has: its tracker, its commits
-and its code cite them. Declare their prefixes under `extra_prefixes` and, where their
-width differs from `id_width`, under `id_widths`; apply this document to new work.
-Keys of an external tracker that appear in the docs (`PROJ-123`) go under
-`ignore_prefixes`.
+When asked to check the documents, measure and read them; do not answer from what you
+remember writing.
 
-## Running the scripts
+- `wc -c AGENTS.md`: at most 8,192 bytes.
+- The frontmatter of every file under `docs/`: `type`, `status`, `owner` and `summary` are
+  all there and filled in. `grep -L '^owner:' -r docs --include='*.md'` lists the files
+  that lack a key.
+- Every identifier a document cites has its row in its home, and no number is defined
+  twice.
 
-`scripts/docs_lint.py` and `scripts/work_items.py` are in the skill's own folder, next
-to its `SKILL.md`; the paths they take are the project's. Run them from there, with the
-root of the project's repository as the working directory. Do not copy them into the
-project: a copy falls behind the skill's text, and nothing tells the next agent that it
-has. `AGENTS.md` names a script by its skill, as
+Say what you checked and what failed. A document that predates these conventions is
+reported, not rewritten.
+
+## Running the script
+
+`work_items.py` is in the `scripts/` folder of `shaping-work` and of `delivering-work`,
+next to each skill's `SKILL.md`; the paths it takes are the project's. Run it from
+there, with the root of the project's repository as the working directory. Do not copy
+it into the project: a copy falls behind the skill's text, and nothing tells the next
+agent that it has. `AGENTS.md` names the script by its skill, as
 `python3 <skills>/delivering-work/scripts/work_items.py`, where `<skills>` is the folder
 the skills are installed in; a path that exists on one machine only does not belong in
 the repository.
-
-The one exception is a pipeline or hook that runs the lint where no skill is installed.
-For it the project copies `docs_lint.py` to `tools/docs_lint.py`, names that copy in
-`AGENTS.md`, and copies it again when the skill changes.

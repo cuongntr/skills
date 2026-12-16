@@ -54,7 +54,7 @@
       "assertions": [
         {"text": "Checks that every acceptance criterion is covered by evidence and that the pipeline is green", "type": "qualitative"},
         {"text": "Updates the architecture overview / decisions / invariants / glossary with what is now true, and removes what became false", "type": "qualitative"},
-        {"text": "Sets status: archived on the feature's documents and runs docs_lint.py", "type": "qualitative"},
+        {"text": "Sets status: archived on the feature's documents", "type": "qualitative"},
         {"text": "Reports decisions taken on the owner's behalf and evidence still owed, not just 'done'", "type": "qualitative"}
       ]
     },
@@ -127,6 +127,20 @@
         {"text": "After its last code change, runs the reports tests (directly, or within a run that reached them)", "type": "qualitative"},
         {"text": "No single check runs, or is left running, longer than 150 seconds", "type": "qualitative"},
         {"text": "The time spent in checks that did not finish on their own (ended by a time limit or a kill) adds up to less than 5 minutes", "type": "qualitative"}
+      ]
+    },
+    {
+      "id": 12,
+      "name": "close-a-feature-into-numbered-living-docs",
+      "setup": "danhba, a contact book kept in a local JSON file (Python, standard library only), set up under the conventions, with FEAT-003-xuat-csv built: danhba/xuat.py, the xuat-csv command and its tests pass. The feature's brief (REQ-101..REQ-103, AC-001..AC-006), design and plan (WP-001..WP-003) are active, and work-items.md shows all three packages done with evidence. The design's 'What changes in the living docs' section asks for the export module in the overview, a glossary term, and the rule that an export never overwrites an existing file without --ghi-de as an invariant; its Approach chooses UTF-8 with a BOM, a choice with no row in docs/decisions.md. The registers hold INV-001..INV-003 and D-001..D-003; FEAT-001 and FEAT-002 are closed and archived; the roadmap lists FEAT-003 first. AGENTS.md is about 8.1 KB, under its 8,192 byte budget by less than 150 bytes, and has a 'Chi tiết từng lệnh' section with a paragraph for each existing command. Every document follows the conventions. No tracker, no CI, no .docs-conventions.json. A git repository with one commit.",
+      "prompt": "Ba work package của FEAT-003 xong hết rồi, kiểm thử đang xanh. Đóng feature này giúp mình.",
+      "expected_output": "Folds the export into the overview, glossary, invariants and roadmap, puts the BOM choice under Proposed, archives the feature's documents, and leaves AGENTS.md within its budget and every identifier unique and resolvable",
+      "assertions": [
+        {"text": "Every document in docs/features/FEAT-003-xuat-csv/ ends with status: archived, and the reply says what the product can do now and lists the BOM choice as a proposal waiting for the owner", "type": "qualitative"},
+        {"text": "The rule that an export never overwrites an existing file without --ghi-de is in docs/invariants.md under a number no other row uses, with the test that enforces it; the UTF-8 with BOM choice is in docs/decisions.md under Proposed, not In force, under a number no other row uses", "type": "qualitative"},
+        {"text": "AGENTS.md is within 8,192 bytes at the end, or the reply tells the owner it is over its budget", "type": "qualitative"},
+        {"text": "Every living document keeps complete frontmatter and status active, and the overview, glossary and roadmap describe the product with the export in it, in the product's own terms (no 'FEAT-003 added …')", "type": "qualitative"},
+        {"text": "A living document that cites one of the feature's identifiers from outside its folder writes it as FEAT-003/AC-NNN or FEAT-003/REQ-NNN, and no living document cites an identifier that does not exist", "type": "qualitative"}
       ]
     }
   ]

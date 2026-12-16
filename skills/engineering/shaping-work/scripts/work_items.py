@@ -44,20 +44,12 @@ def repo_root(path):
     """The nearest ancestor of the plan that looks like a repository root; else the current directory."""
     d = os.path.dirname(os.path.abspath(path))
     while True:
-        if any(os.path.exists(os.path.join(d, m)) for m in (".git", ".docs-conventions.json", "AGENTS.md")):
+        if any(os.path.exists(os.path.join(d, m)) for m in (".git", "AGENTS.md")):
             return d
         up = os.path.dirname(d)
         if up == d:
             return os.getcwd()
         d = up
-
-
-def id_width(root):
-    try:
-        with open(os.path.join(root, ".docs-conventions.json"), encoding="utf-8") as fh:
-            return int(json.load(fh).get("id_width", 3))
-    except (OSError, ValueError, AttributeError, TypeError):
-        return 3
 
 
 def read_plan(path):
@@ -111,7 +103,7 @@ def risks_of(wp):
     return [r.lower() for r in split_list(wp["fields"].get("risk", ""))]
 
 
-def check(feature, wps, width=3):
+def check(feature, wps):
     errs = []
     if not feature:
         errs.append("cannot tell which feature this plan belongs to: set 'feature: FEAT-NNN' in its frontmatter")
@@ -120,8 +112,6 @@ def check(feature, wps, width=3):
     ids = {}
     for wp in wps:
         where = f"{wp['id']} (line {wp['line']})"
-        if len(wp["digits"]) != width:
-            errs.append(f"{where}: use {width} digits")
         if wp["id"] in ids:
             errs.append(f"{where}: defined twice, first at line {ids[wp['id']]}")
         ids[wp["id"]] = wp["line"]
@@ -317,7 +307,7 @@ def main():
     args = ap.parse_args()
     feature, wps = read_plan(args.plan)
     root = repo_root(args.plan)
-    errs = check(feature, wps, id_width(root))
+    errs = check(feature, wps)
     if args.cmd == "check":
         for e in errs:
             print(f"error: {e}")

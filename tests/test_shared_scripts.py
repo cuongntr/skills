@@ -7,7 +7,6 @@ import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LINT = os.path.join(ROOT, "shared", "scripts", "docs_lint.py")
 ITEMS = os.path.join(ROOT, "shared", "scripts", "work_items.py")
 
 FM = "---\ntype: {type}\nstatus: {status}\nowner: someone\nsummary: A test document.\n{extra}---\n\n"
@@ -69,143 +68,6 @@ class Repo:
         with open(p, "w", encoding="utf-8") as fh:
             fh.write(text)
 
-    def lint(self):
-        code, out = run(LINT, self.root, "--json")
-        return code, json.loads(out)
-
-    def codes(self, level="error"):
-        return sorted({i["code"] for i in self.lint()[1]["items"] if i["level"] == level})
-
-
-class LintTests(unittest.TestCase):
-    def setUp(self):
-        self.r = Repo()
-        self.addCleanup(self.r.tmp.cleanup)
-
-    def test_clean_repo_passes(self):
-        code, rep = self.r.lint()
-        self.assertEqual((code, rep["errors"], rep["warnings"]), (0, 0, 0), rep["items"])
-
-    def test_missing_frontmatter(self):
-        self.r.write("docs/notes.md", "# no frontmatter\n")
-        self.assertEqual(self.r.codes(), ["frontmatter"])
-
-    def test_bad_status_and_type(self):
-        self.r.write("docs/x.md", FM.format(type="memo", status="Accepted", extra=""))
-        self.assertEqual(self.r.codes(), ["status", "type"])
-
-    def test_unregistered_prefix_and_width(self):
-        self.r.write("docs/x.md", FM.format(type="research", status="draft", extra="") + "See R-01 and REQ-1 and O-12.\n")
-        self.assertEqual(self.r.codes(), ["id-prefix", "id-width"])
-
-    def test_standards_and_code_are_not_ids(self):
-        self.r.write("docs/x.md", FM.format(type="research", status="draft", extra="") +
-                     "UTF-8, SHA-256, ISO-8601, `X-01` and https://example.com/R-01\n\n```\nR-99\n```\n")
-        self.assertEqual(self.r.codes(), [])
-
-    def test_decision_defined_outside_register(self):
-        self.r.write("docs/features/FEAT-001-mail/design.md",
-                     FM.format(type="design", status="draft", extra="feature: FEAT-001\n") + "| D-002 | Use a queue |\n")
-        self.assertEqual(self.r.codes(), ["id-home"])
-
-    def test_duplicate_definition(self):
-        self.r.write("docs/decisions.md", FM.format(type="decisions", status="active", extra="") +
-                     "| D-001 | a |\n| D-001 | b |\n")
-        self.assertEqual(self.r.codes(), ["id-duplicate"])
-
-    def test_long_form_decision_needs_a_row(self):
-        self.r.write("docs/decisions/D-007-queue.md", FM.format(type="decision", status="draft", extra="") + "# D-007 — Queue\n")
-        self.assertEqual(self.r.codes(), ["decision-register"])
-
-    def test_feature_folder_and_key(self):
-        self.r.write("docs/features/008-thing/brief.md", FM.format(type="brief", status="draft", extra=""))
-        self.assertEqual(self.r.codes(), ["feature-folder"])
-        self.r.write("docs/features/FEAT-001-mail/design.md", FM.format(type="design", status="draft", extra="feature: FEAT-002\n"))
-        self.assertIn("feature", self.r.codes())
-
-    def test_revision_history_and_override(self):
-        self.r.write("docs/x.md", FM.format(type="research", status="draft", extra="") + "## 9. Revision History\n")
-        self.assertEqual(self.r.codes(), ["revision-history"])
-        self.r.write(".docs-conventions.json", json.dumps({"allow_revision_history": True, "extra_prefixes": ["ADR"]}))
-        self.r.write("docs/y.md", FM.format(type="research", status="draft", extra="") + "| ADR-001 | old style |\n")
-        self.assertEqual(self.r.codes(), [])
-
-    def test_an_adopted_repository_keeps_its_identifier_widths(self):
-        self.r.write("docs/product/prd.md", FM.format(type="product", status="draft", extra="") +
-                     "| R-04 | Import from the source |\n| G-01 | Find an owner in a minute |\n\nSee R-04, G-01.\n")
-        self.assertEqual(self.r.codes(), ["id-prefix", "id-width"])
-        self.r.write(".docs-conventions.json", json.dumps({"extra_prefixes": ["R"], "id_widths": {"R": 2, "G": 2}}))
-        self.assertEqual(self.r.codes(), [])
-        self.r.write("docs/x.md", FM.format(type="research", status="draft", extra="") + "See REQ-1 and G-001.\n")
-        self.assertEqual(self.r.codes(), ["id-width"])
-
-    def test_bad_id_widths_is_a_clean_error(self):
-        self.r.write(".docs-conventions.json", json.dumps({"id_widths": {"R": "two"}}))
-        code, out = run(LINT, self.r.root)
-        self.assertEqual(code, 1)
-        self.assertIn("id_widths", out)
-
-    def test_archived_document_is_checked_for_frontmatter_only(self):
-        body = "# Old design\n\n| D-01 | local choice |\n| WP-002 ← WP-001 | table |\n\nR-04, AC-3.\n\n## Lịch sử sửa đổi\n"
-        self.r.write("docs/features/FEAT-002-sync/design.md",
-                     FM.format(type="design", status="archived", extra="feature: FEAT-002\n") + body)
-        self.assertEqual(self.r.codes(), [])
-        self.r.write("docs/features/FEAT-002-sync/design.md",
-                     FM.format(type="design", status="active", extra="feature: FEAT-002\n") + body)
-        self.assertEqual(self.r.codes(), ["id-home", "id-prefix", "id-width", "revision-history"])
-        self.r.write("docs/features/FEAT-002-sync/design.md", "# Old design without frontmatter\n")
-        self.assertEqual(self.r.codes(), ["frontmatter"])
-
-    def test_broken_override_file_is_a_clean_error(self):
-        self.r.write(".docs-conventions.json", "{not json")
-        code, out = run(LINT, self.r.root)
-        self.assertNotEqual(code, 0)
-        self.assertNotIn("Traceback", out)
-
-    def test_agents_budget_and_state_warning(self):
-        self.r.write("AGENTS.md", "# AGENTS.md\n\n## Current state\n\n" + "x" * 9000)
-        self.assertEqual(self.r.codes(), ["agents-size"])
-        self.assertEqual(self.r.codes("warning"), ["agents-state"])
-
-    def test_unresolved_and_cross_feature_reference(self):
-        self.r.write("docs/features/FEAT-002-other/brief.md",
-                     FM.format(type="brief", status="draft", extra="feature: FEAT-002\n") +
-                     "Builds on FEAT-001/REQ-001 and on REQ-009 and D-001 and D-044.\n")
-        items = [i for i in self.r.lint()[1]["items"] if i["code"] == "id-unresolved"]
-        self.assertEqual(sorted(i["message"].split()[0] for i in items), ["D-044", "REQ-009"])
-
-    def test_product_questions_and_requirements_are_project_wide(self):
-        self.r.write("docs/product/prd.md", FM.format(type="product", status="draft", extra="") +
-                     "| REQ-020 | Mail survives a restart |\n| Q-001 | Which language? |\n")
-        self.r.write("docs/decisions/D-001-language.md", FM.format(type="decision", status="draft", extra="") +
-                     "# D-001 — Language\n\nDecides Q-001, driven by REQ-020. Not Q-002.\n")
-        items = [i for i in self.r.lint()[1]["items"] if i["code"] == "id-unresolved"]
-        self.assertEqual([i["message"].split()[0] for i in items], ["Q-002"])
-
-    def test_inline_acceptance_criteria_are_definitions(self):
-        self.r.write("docs/features/FEAT-001-mail/brief.md", BRIEF + "| REQ-004 | x | AC-001: defined twice |\n")
-        self.assertEqual(self.r.codes(), ["id-duplicate"])
-
-    def test_feature_number_may_not_shadow_a_product_number(self):
-        self.r.write("docs/product/prd.md", FM.format(type="product", status="draft", extra="") +
-                     "| REQ-001 | A product-wide requirement |\n")
-        self.assertEqual(self.r.codes(), ["id-shadow"])
-
-    def test_change_file_cites_without_defining(self):
-        self.r.write("docs/features/FEAT-001-mail/changes/CHG-001-drop.md",
-                     FM.format(type="change", status="draft", extra="feature: FEAT-001\n") +
-                     "# CHG-001\n\n- REQ-002: dropped\n- AC-002: no longer applies\n- WP-002: removed\n- D-001: unchanged\n")
-        code, rep = self.r.lint()
-        self.assertEqual((rep["errors"], rep["warnings"]), (0, 0), rep["items"])
-
-    def test_archived_long_form_decision_needs_no_row(self):
-        self.r.write("docs/decisions/D-007-queue.md", FM.format(type="decision", status="archived", extra="") + "# Queue\n")
-        self.assertEqual(self.r.codes(), [])
-
-    def test_plan_status_marks_warn(self):
-        self.r.write("docs/features/FEAT-001-mail/plan.md", PLAN + "\n- [x] WP-001 done\n")
-        self.assertIn("plan-status", self.r.codes("warning"))
-
 
 class WorkItemTests(unittest.TestCase):
     def setUp(self):
@@ -217,11 +79,14 @@ class WorkItemTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("3 work packages, 0 errors", out)
 
-    def test_id_width_follows_the_project(self):
-        self.r.write(".docs-conventions.json", json.dumps({"id_width": 4}))
+    def test_a_plan_keeps_the_numbers_it_has(self):
+        # an existing repository's packages are not renumbered to fit: WP-01 is as good as WP-001
+        self.r.write("docs/features/FEAT-001-mail/plan.md", PLAN.replace("WP-00", "WP-0"))
         code, out = run(ITEMS, "check", self.r.plan)
-        self.assertEqual(code, 1)
-        self.assertIn("use 4 digits", out)
+        self.assertEqual(code, 0, out)
+        self.assertIn("3 work packages, 0 errors", out)
+        run(ITEMS, "init", self.r.plan)
+        self.assertIn("WP-01", run(ITEMS, "ready", self.r.plan)[1])
 
     def test_ready_needs_a_source_of_status(self):
         code, out = run(ITEMS, "ready", self.r.plan)
@@ -235,11 +100,11 @@ class WorkItemTests(unittest.TestCase):
 
     def test_check_reports_each_problem(self):
         bad = PLAN.replace("- depends: none\n", "- depends: WP-003\n").replace("- risk: contract", "- risk: scary") \
-                  .replace("- outcome: an old store opens after upgrade\n", "") + "\n### WP-9 — Bad width\n\n- outcome: x\n- acceptance: y\n- depends: WP-777\n- risk: none\n"
+                  .replace("- outcome: an old store opens after upgrade\n", "") + "\n### WP-004 — Depends on nothing known\n\n- outcome: x\n- acceptance: y\n- depends: WP-777\n- risk: none\n"
         self.r.write("docs/features/FEAT-001-mail/plan.md", bad)
         code, out = run(ITEMS, "check", self.r.plan)
         self.assertEqual(code, 1)
-        for needle in ("dependency cycle", "unknown risk", "field 'outcome' is missing", "use 3 digits", "depends on WP-777"):
+        for needle in ("dependency cycle", "unknown risk", "field 'outcome' is missing", "depends on WP-777"):
             self.assertIn(needle, out)
 
     def test_export_is_a_pointer_with_tiers(self):
@@ -278,11 +143,9 @@ class WorkItemTests(unittest.TestCase):
         self.r.write("docs/features/FEAT-001-mail/plan.md", PLAN)
         self.r.write("docs/features/FEAT-001-mail/changes/CHG-001-drop.md",
                      FM.format(type="change", status="active", extra="feature: FEAT-001\n") + "# CHG-001\n")
-        # init again keeps status; the state file itself passes the lint
+        # init again keeps status
         run(ITEMS, "init", self.r.plan)
         self.assertIn("3/3 done", run(ITEMS, "status", self.r.plan)[1])
-        rep = self.r.lint()[1]
-        self.assertEqual((rep["errors"], rep["warnings"]), (0, 0), rep["items"])
 
     def test_an_item_in_progress_cannot_be_taken_again(self):
         run(ITEMS, "init", self.r.plan)
@@ -324,8 +187,6 @@ class WorkItemTests(unittest.TestCase):
         self.assertIn("sent back: WP-001 3", out)
         self.assertIn("causes: code-error 3", out)
         self.assertIn("1/3 done", out)
-        rep = self.r.lint()[1]
-        self.assertEqual((rep["errors"], rep["warnings"]), (0, 0), rep["items"])
 
     def test_ready_from_an_external_tracker(self):
         self.r.write("st.json", json.dumps({"FEAT-001/WP-001": "done", "WP-002": "done"}))

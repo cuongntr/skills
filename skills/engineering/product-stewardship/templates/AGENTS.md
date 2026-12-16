@@ -13,15 +13,14 @@
 | build | `…` |
 | run the checks for what you touched | `…` |
 | run the full verification | `…` |
-| check the docs | `python3 <skills>/product-stewardship/scripts/docs_lint.py .` |
-
-`<skills>` is the folder the skills are installed in. Run their scripts from there; a copy
-in this repository falls behind them.
 
 ## Work items
 
 <!-- One line: the tracker and where it is (beads in this repository, Jira project X,
-     Plane project Y), or "none: status is in work-items.md beside each plan". -->
+     Plane project Y), or "none: status is in work-items.md beside each plan, kept with
+     `python3 <skills>/delivering-work/scripts/work_items.py`". `<skills>` is the folder
+     the skills are installed in; a copy of the script in this repository falls behind
+     the skill. -->
 
 ## What to read
 

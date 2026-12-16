@@ -68,7 +68,7 @@ In [`skills/productivity/`](skills/productivity/README.md). Empty for now.
 - [`skills/in-progress/`](skills/in-progress/README.md): skills being tried out. Public, but not in the plugin.
 - [`skills/deprecated/`](skills/deprecated/README.md): the Beads suite (`feature-workflow`, `reviewing-plan`, `converting-plan-to-beads`, `polishing-beads`, `implementing-beads`), replaced by the three loops.
 
-Do not install the Beads suite alongside the three loops: they use different identifiers, statuses and document layouts. To move a project over, remove the old skills (`npx skills remove -g feature-workflow reviewing-plan converting-plan-to-beads polishing-beads implementing-beads`, or delete their folders), install the plugin, and keep the project's existing identifiers by declaring them in `.docs-conventions.json` (see `shared/conventions.md`).
+Do not install the Beads suite alongside the three loops: they use different identifiers, statuses and document layouts. To move a project over, remove the old skills (`npx skills remove -g feature-workflow reviewing-plan converting-plan-to-beads polishing-beads implementing-beads`, or delete their folders), install the plugin, and let `product-stewardship` take the repository over: the project keeps the identifiers it already has (its `references/adopting.md`).
 
 ## Repository layout
 

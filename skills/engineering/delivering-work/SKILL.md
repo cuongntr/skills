@@ -47,7 +47,7 @@ python3 scripts/work_items.py ready <plan.md>                                 # 
 ```
 
 `scripts/` is this skill's folder; run the commands from the root of the project's
-repository, and do not copy the scripts into the project ("Running the scripts" in the
+repository, and do not copy the script into the project ("Running the script" in the
 conventions).
 
 ## Preflight: GO, SPLIT or BLOCK

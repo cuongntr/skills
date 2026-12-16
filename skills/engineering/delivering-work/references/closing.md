@@ -49,13 +49,9 @@ Set `status: archived` on every document in the feature's folder. Leave the fold
 where it is: its history is useful, and its status tells every later reader not to
 treat it as current.
 
-## 5. Check and report
+## 5. Report
 
-```
-python3 scripts/docs_lint.py .
-```
-
-Then report in a few lines:
+Report in a few lines:
 
 - what the product can do now that it could not before;
 - the local choices worth the owner knowing about, and every proposal still waiting for them;
