@@ -7,6 +7,20 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.3.6 - 2026-12-17
+
+`shaping-work` weighs a request against the goal's evidence and the roadmap. In `SKILL.md`, "Challenge the premise first":
+- the goal a request serves is answered by quoting the goal's evidence line from the PRD and saying what of it the request would change; a goal named without its evidence is a weak answer;
+- when the request would change no goal's evidence, or the roadmap puts other work next, the reply says so at the top and lets the owner choose: build it or not, and before or after what;
+- a feature being shaped is in the roadmap: where the owner chose, or, until they choose, where the agent proposes, marked as proposed.
+
+Why. In one project seven interface features were each written as serving a goal by reading the goal more widely than its evidence line, and the owner was never told that the work had left the roadmap's order. In another, the premise questions were answered in the brief and never put to the owner. Eval 17 of `shaping-work` asks for a kanban view in a notes app whose roadmap puts sharing by link next, and whose only related goal has an evidence line no view would change. In four runs per version (Haiku and Opus, two each):
+- 10 of 12 assertions against 3 of 12 before;
+- before, no run quoted the goal's evidence line, and every run wrote documents for the feature without putting it in the roadmap;
+- after, every run told the owner at the top of the reply that sharing by link comes first and listed the feature in the roadmap as proposed; both Opus runs quoted the evidence line and said the view would not change it, while the Haiku runs quoted it in the brief only.
+
+A first wording told the agent to say this before writing any document and to touch the roadmap only once the owner had chosen. It scored 9 of 12: both Opus runs stopped to ask, both Haiku runs wrote the documents anyway and left the roadmap as it was. It was not kept, because a request for drafts the owner will read later, as in eval 14, should still get them. Two eval 14 runs on the kept wording wrote the drafts as before and listed both features in the roadmap as proposed.
+
 ## 0.3.5 - 2026-12-17
 
 `delivering-work` says how many tests a package needs. In `SKILL.md` under Implement, and in a new section "How many tests" of `references/verification.md`:

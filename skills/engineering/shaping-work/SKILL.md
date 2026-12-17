@@ -37,9 +37,16 @@ A project without the product layer is not blocked. Shape the work, and say once
 Agents are inclined to build what they are asked. Before shaping, answer in two or
 three lines, and tell the user if any answer is weak:
 
-- Which product goal (`G-NNN`) does this serve? If none, why is it being built?
+- Which product goal (`G-NNN`) does this serve? Quote the goal's evidence line from
+  the PRD and say what of it this would change. A goal named without its evidence is
+  a weak answer.
 - What is the cheapest way to learn whether it is worth building?
 - What simpler thing would meet the need, and what does this break or complicate?
+
+If it would change no goal's evidence, or `docs/roadmap.md` puts other work next, say
+so at the top of the reply and let the owner choose: build it or not, and before or
+after what. A feature being shaped is in the roadmap: where the owner chose, or where
+you propose, marked as proposed, until they choose.
 
 ## Route by risk, not by size
 
