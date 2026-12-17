@@ -19,6 +19,9 @@ a description of a system that no longer exists.
 
 ## 2. Fold it back
 
+First note the size in bytes of `AGENTS.md` and of each living document (`wc -c`); the
+report gives them before and after.
+
 Open the design's "What changes in the living docs" section and make each statement
 true in its home. Then check the rest:
 
@@ -34,6 +37,11 @@ true in its home. Then check the rest:
 
 Write the living docs in the product's own terms, as a description of the system now.
 Do not write "FEAT-012 added …"; history is in git and in the archived feature folder.
+
+Keep the overview at the level of its parts: what each part does and owns, its
+boundaries and contracts, its tables in a line each. Columns, step-by-step flows and
+algorithms stay in the code and the archived design; point to them. Folding back
+replaces as well as adds.
 
 ## 3. Delete
 
@@ -58,6 +66,11 @@ Report in a few lines:
 - evidence still owed;
 - the causes recorded on items that were blocked or sent back, counted by label, and
   what was changed so the commonest one does not recur;
-- follow-up work items opened.
+- follow-up work items opened;
+- the living docs' size before and after, and the document that grew most;
+- how many features have closed since the last direction review
+  (`docs/research/direction-review-NNN.md`, or ever if there is none), and each product
+  goal whose evidence has still not been observed. From three features, or when a
+  phase ends, say that a direction review is due.
 
 This report is what the owner reads instead of the diff.

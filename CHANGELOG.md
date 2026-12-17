@@ -7,6 +7,15 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.3.2 - 2026-12-17
+
+`delivering-work` looks past the feature it closes. In `references/closing.md`:
+- before folding back, measure the size of `AGENTS.md` and of each living document; the report gives them before and after, and names the document that grew most;
+- the report says how many features have closed since the last direction review, and which product goals still have no observed evidence; from three features, or when a phase ends, it says a direction review is due;
+- the overview stays at the level of its parts (what each does and owns, its boundaries and contracts, a line per table); columns, step-by-step flows and algorithms stay in the code and the archived design.
+
+Why. In one project the only direction review ran on the first day, before any code; eleven days later the owner stopped to re-evaluate the product and found nobody had used it for real work. In another, no direction review ever ran. The overview of the first grew from 15 to 54 KB over three closes. Eval 13 of `delivering-work` closes the fifth feature of a project with no direction review and a goal whose evidence was never recorded. In four runs per version (Haiku and Opus, two each), the changed text met 14 of 16 assertions against 3 of 16 before: no run before it mentioned a direction review, the goal or the sizes; three runs after it reported all three. The fourth stopped before its report on missing evidence lines, a rule older than this change.
+
 ## 0.3.1 - 2026-12-17
 
 `shaping-work` puts to the owner only what is theirs. "Open with the decisions the owner must make" now says which decisions those are: direction (what the feature is for, its scope) and structure (anything expensive to reverse: where data lives, a contract, a boundary, a new dependency). Each is its own item, with the options, a recommendation and what changing it later would cost. A choice local to the feature, such as layout, wording, naming or an algorithm, is written as chosen, and no item asks the owner to accept the others together. The brief and design templates say the same in their decision sections.
