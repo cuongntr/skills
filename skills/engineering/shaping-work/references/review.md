@@ -66,7 +66,7 @@ VERDICT: PASS | PASS WITH FIXES | FAIL
 REVIEWED: <path> at <commit>
 BY: <model / harness / session>
 
-1. <where> — <what is wrong> — <what it would cause> — <the fix>
+1. <where> — <what is wrong> — <what it would cause> — <the fix> — breaks: <what>
 2. …
 
 NOT CHECKED: <anything you could not verify, and why>
@@ -79,9 +79,19 @@ NOT CHECKED: <anything you could not verify, and why>
 Rank findings by consequence and stop at the ones that change an action. Do not pad
 the list with style remarks; they hide the finding that matters.
 
+Each finding names what it breaks: an acceptance criterion or requirement, a decision
+in force, an invariant, or a consumer of a contract. A finding that breaks none of
+them says `breaks: beyond the brief`.
+
 ## After the review
 
 - The author fixes the document itself. Findings are not appended to it as a log.
+- Judge each finding against the brief yourself, whatever the reviewer wrote. Fix what
+  breaks something. A finding beyond the brief is not fixed by adding to the document:
+  where the brief's non-goals, an acceptance criterion or a decision already answer
+  it, leave it out and say why in your reply; otherwise it is a question of scope for
+  the owner. A fix that adds a mechanism the brief does not ask for is a change of
+  scope.
 - On a pass, set `review: PASS by <reviewer> at <commit>` in the frontmatter. The
   status changes to `active` when the owner accepts, or on the pass alone where the
   project's rule says so.
