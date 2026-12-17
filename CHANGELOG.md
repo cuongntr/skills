@@ -7,6 +7,16 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.3.4 - 2026-12-17
+
+`delivering-work` lets the owner answer a question once. In `SKILL.md`, under Rounds: when the last check round leaves findings for the owner, the agent asks with them whether the answer should stand for later packages too, for example "a code-error the last round leaves against the package: fix it in the package without asking". A standing answer is a rule of the project, written under Rules in `AGENTS.md`. The question is not asked when `AGENTS.md` already holds such an answer.
+
+Why. The rule since 0.2.4 sends whatever the third round leaves to the owner. In one project it would have stopped 6 of the 9 packages of a feature for the same question. Eval 16 of `delivering-work` has a lone implementer whose last round leaves one code-error; eval 17 has a project whose `AGENTS.md` already holds a standing answer, and a last round that leaves one finding it covers and one it does not. In four runs per version (Haiku and Opus, two each):
+- eval 16: 16 of 16 assertions against 8 of 16 before. Before, no run asked whether the answer should stand or said where it would be written;
+- eval 17: 16 of 16 against 15 of 16. Agents already applied a rule written in `AGENTS.md`, only to the finding it named.
+
+Two more sentences were tried and left out, since eval 17 passed without them: apply a standing answer only to the findings it names, and mark the fix it settles as made after the last round and not checked again.
+
 ## 0.3.3 - 2026-12-17
 
 `delivering-work` runs the full verification once per tree. In `references/verification.md` and `SKILL.md`:

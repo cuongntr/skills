@@ -139,6 +139,11 @@ anyone deciding it should.
   - fix it in this package, amending the design for a `spec-error`;
   - open a new work item for it;
   - accept the risk.
+- Unless `AGENTS.md` already holds the owner's standing answer for such a finding, ask
+  with the question whether the answer should stand for later packages too, for
+  example "a code-error the last round leaves against the package: fix it in the
+  package without asking". A standing answer is a rule of the project: write it under
+  Rules in `AGENTS.md`.
 - A risk the owner accepts is written in the evidence under `RISK ACCEPTED`, with who
   accepted it. It is never left out silently.
 
