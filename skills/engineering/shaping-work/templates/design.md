@@ -16,7 +16,9 @@ feature: FEAT-NNN
 
 <!-- Each choice here that is expensive to reverse: the options, the recommendation,
      what it costs to change later. Each has a row under "Proposed" in docs/decisions.md
-     from now; the owner moves it to "In force" on accepting this design. -->
+     from now; the owner moves it to "In force" on accepting this design. Only direction
+     and structure belong here: a choice local to this feature goes under Approach, as
+     chosen. One item per decision, and none that accepts the others together. -->
 
 ## Boundaries
 

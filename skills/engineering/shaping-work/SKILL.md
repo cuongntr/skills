@@ -66,9 +66,15 @@ acceptance to whoever builds it.
 
 Templates are in [templates/](templates/). Rules that hold for all of them:
 
-- **Open with the decisions the owner must make.** The owner's attention is the
-  scarcest resource; a document that buries its three real decisions in thirty pages
-  will be accepted unread. Everything else in the document is reviewable by an agent.
+- **Open with the decisions the owner must make, and only those.** The owner's
+  attention is the scarcest resource; a document that buries its three real decisions
+  in thirty pages will be accepted unread. Direction (what it is for, its scope) and
+  structure (anything expensive to reverse: where data lives, a contract, a boundary, a
+  new dependency) are the owner's. Put each as its own item, with the options, your
+  recommendation and what changing it later would cost. A choice local to the feature
+  (layout, wording, naming, an algorithm) is yours: write it as chosen, not as an item
+  to approve. Never ask the owner to accept the remaining items together. Everything
+  else in the document is reviewable by an agent.
 - **Size follows the number of decisions, not the template.** Delete every section
   that has nothing to say. A design is as long as its decisions, contracts and risks
   need, and no longer.

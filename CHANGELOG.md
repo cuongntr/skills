@@ -7,6 +7,12 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.3.1 - 2026-12-17
+
+`shaping-work` puts to the owner only what is theirs. "Open with the decisions the owner must make" now says which decisions those are: direction (what the feature is for, its scope) and structure (anything expensive to reverse: where data lives, a contract, a boundary, a new dependency). Each is its own item, with the options, a recommendation and what changing it later would cost. A choice local to the feature, such as layout, wording, naming or an algorithm, is written as chosen, and no item asks the owner to accept the others together. The brief and design templates say the same in their decision sections.
+
+Why. In one project the owner answered 84 questions, 70 of them with the recommended option, and accepted seven proposed decisions with one "accept all" two minutes after they were asked. Eval 14 of `shaping-work` asks for a layout tidy-up and image attachments in one request. In four runs of each version (Haiku and Opus, two each), the layout choices put to the owner fell from 8 to 2 in total, and the line asking the owner to accept the rest together, written once before, was not written again.
+
 ## 0.3.0 - 2026-12-17
 
 **Breaking.** `docs_lint.py` is removed from the three loops, and `.docs-conventions.json` with it. Plain instructions take its place. To update a project:

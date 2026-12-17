@@ -10,8 +10,10 @@ feature: FEAT-NNN
 
 ## Decisions needed from the owner
 
-<!-- What the owner must decide before work starts, with options and a recommendation.
-     Delete the section when empty. -->
+<!-- What the owner must decide before work starts, with options and a recommendation:
+     what the feature is for, its scope, and anything expensive to reverse. A choice
+     local to the feature is written as chosen where it belongs. Delete the section when
+     empty. -->
 
 ## Problem
 
