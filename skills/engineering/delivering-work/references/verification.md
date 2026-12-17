@@ -58,6 +58,18 @@ does.
 A criterion whose test has not been seen failing is not covered. Whoever checks or
 accepts sends the item back with cause `code-error`.
 
+## How many tests
+
+Every test runs on every full verification, for as long as the project lives, so each
+one must earn its place.
+
+- One test per acceptance criterion, at the cheapest layer that can see the criterion
+  fail: the function for a computation, the page, the API or the command for what a
+  user or a consumer sees. Add a case only for a boundary or an input the criterion
+  names, or for an invariant the change could break.
+- Test a behaviour at one layer. A page test that shows the right items needs no query
+  test of the same items, and the reverse.
+
 ## Do not run the same thing twice
 
 A verification result belongs to a tree, not to a moment. Record it with:

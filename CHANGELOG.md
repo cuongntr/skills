@@ -7,6 +7,21 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.3.5 - 2026-12-17
+
+`delivering-work` says how many tests a package needs. In `SKILL.md` under Implement, and in a new section "How many tests" of `references/verification.md`:
+- one test per acceptance criterion, at the cheapest layer that can see it fail: the function for a computation; the page, the API or the command for what a user or a consumer sees;
+- a further case only for a boundary or an input the criterion names, or for an invariant the change could break;
+- a behaviour is tested at one layer, not again through both the query function and the page.
+
+Why. In one project, test code grew to 2.7 times the code it tests, with 6 to 14 test cases per acceptance criterion, and the full run grew by 41% in eight days. Eval 18 of `delivering-work` has a single implementer page the notes list of a small web app against four criteria. In four runs per version (Haiku and Opus, two each):
+- 20 of 20 assertions against 15 of 20 before;
+- before, three runs tested the paging both against the query function and through the page, and the two Opus runs added or changed 9 and 12 test functions;
+- after, every run tested at one layer and added or changed 5 to 7 test functions, including tests of the invariants the change touched: another user's notes, escaping in links;
+- every run of both versions passed the hidden acceptance checks and saw each criterion's test fail.
+
+A first wording without the invariant clause gave exactly four tests in every run and dropped the invariant tests that Opus had written before; the clause brings them back. A rule to change or remove a test that the new acceptance makes false was left out, because every run already did so.
+
 ## 0.3.4 - 2026-12-17
 
 `delivering-work` lets the owner answer a question once. In `SKILL.md`, under Rounds: when the last check round leaves findings for the owner, the agent asks with them whether the answer should stand for later packages too, for example "a code-error the last round leaves against the package: fix it in the package without asking". A standing answer is a rule of the project, written under Rules in `AGENTS.md`. The question is not asked when `AGENTS.md` already holds such an answer.

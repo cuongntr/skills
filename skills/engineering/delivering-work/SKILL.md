@@ -76,6 +76,11 @@ Stay inside the package: something else that needs fixing becomes a new work ite
 conventions in `AGENTS.md`. A local, reversible choice is yours and belongs in the code
 and commit; a structural one goes back as a BLOCK or a proposed decision.
 
+Write one test per acceptance criterion, at the cheapest layer that can see it fail,
+plus one for an invariant the change could break, and no second test of the same
+behaviour at another layer ("How many tests" in
+[references/verification.md](references/verification.md)).
+
 ## Verify in proportion to risk
 
 The tiers, and which one a package gets from its `risk`, are in
