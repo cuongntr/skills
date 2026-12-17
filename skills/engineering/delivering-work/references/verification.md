@@ -10,7 +10,7 @@ point, once.
 | Tier | What runs | When |
 |---|---|---|
 | Scoped | tests of the packages or modules you touched; lint and type checks on changed files | during the work, as often as useful; always before handing back |
-| Full | the project's complete verification command, including integration tests | once before handing back, when the package's risk calls for it |
+| Full | the project's complete verification command, including integration tests | once per tree, by whoever records it, when the package's risk calls for it |
 | Integration | the pipeline on the merged or merge-candidate result | on integration; it is the authority |
 
 The project names its commands in `AGENTS.md`. If it names only one command, that is
@@ -32,13 +32,17 @@ From the `risk` field of the package:
 
 Raise the tier when:
 
-- the project has no integration pipeline: then full, once, for every item, because
-  nothing later will catch it;
+- nothing later runs the full verification (no integration pipeline, no gate before
+  merge): then full, once, for every item;
 - your change touched something the package did not predict (a shared type, a
   migration, a build file): treat it as the risk it now is, and say so in the evidence;
 - scoped checks cannot see the outcome (it only shows end to end).
 
-Never lower it below the table.
+Never lower it below the table. A full run that a later step makes on the same tree
+counts: when the project's gate before merge or the integration branch runs the full
+command on the tree you hand back, hand back on scoped checks plus what the risk adds
+(the migration applied twice, the tests that must be refused), and leave the full run
+to that step. Say so on the `VERIFIED` line.
 
 ## What counts as evidence
 
@@ -64,9 +68,19 @@ git rev-parse HEAD^{tree}
 
 - The checker and whoever accepts compare the tree hash. If it matches the recorded
   result, they do not rerun; they run only what was not run.
+- The checker does not run the full command: its result is recorded for the tree, or
+  still to come from a later step such as the gate before merge. The checker's own
+  experiments (a mutant, the migration on a copy) run the scoped tests.
 - A fix after review changes the tree. Rerun the scoped checks for what the fix
   touched; rerun full only if the fix touches what made the package risky.
 - A cleanup pass that changes no behaviour gets scoped checks, not a second full run.
+- The full tier runs once per tree, as the project's own full command. A partial copy
+  of it (every test but the slow ones, every test without the build) costs most of a
+  full run and counts as neither tier: do not run one.
+- When you hand an item to another agent, give it the item and this skill. Do not add
+  a rule to run the whole suite when a later step of yours runs it anyway. If a past
+  item failed the full run on a test nobody ran, the fix is in how scoped checks are
+  chosen, not a second full run.
 - Do not block on the pipeline. Start the next ready item while it runs; return only
   if it fails.
 - Another item integrated before yours changes the tree yours merges into. With an

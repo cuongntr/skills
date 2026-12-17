@@ -7,6 +7,20 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.3.3 - 2026-12-17
+
+`delivering-work` runs the full verification once per tree. In `references/verification.md` and `SKILL.md`:
+- the full tier runs once per tree, by whoever records it. When a later step runs the project's full command on the tree handed back (a gate before merge, the integration branch), that run counts: the implementer hands back on scoped checks plus what the risk adds, such as the migration applied twice, and says so on the `VERIFIED` line;
+- a partial copy of the full command, such as every test but the slow ones, counts as neither tier and is not run;
+- whoever hands an item to another agent gives it the item and the skill, with no extra rule to run the whole suite when a later step of theirs runs it anyway. A past failure on a test nobody ran is fixed in how scoped checks are chosen, not by a second full run;
+- the checker never runs the full command: its result is either recorded for the tree or still to come from a later step. The checker's own experiments run the scoped tests.
+
+Why. In one project a full suite was running during more than half of each feature's elapsed time. Of 32 implementer runs of the whole suite followed by a gate run, 21 ran the same tests the gate then ran again; the extra run came from the coordinator's own brief, written after one gate failure. Eval 14 of `delivering-work` has a coordinator delegate a schema package after such a failure; eval 15 has a single implementer whose user runs the gate. In four runs per version (Haiku and Opus, two each):
+- eval 14: 15 of 16 assertions against 9 of 16 before. Before, every brief asked the implementer for the whole suite or a near copy of it, and in both Haiku runs the checker ran the whole suite on the tree the gate then ran; after, each run ran the suite once, at the gate;
+- eval 15: 15 of 16 against 8 of 16. Before, every implementer ran the gate itself before handing it back to a user who would run it again.
+
+A rule to choose scoped checks from the diff, including the tests that list tables or migrations, was tried alongside and left out: every run already ran the inventory test without it.
+
 ## 0.3.2 - 2026-12-17
 
 `delivering-work` looks past the feature it closes. In `references/closing.md`:

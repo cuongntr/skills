@@ -82,8 +82,9 @@ The tiers, and which one a package gets from its `risk`, are in
 [references/verification.md](references/verification.md). In short:
 
 - while working: the checks for what you touched, as often as you like;
-- before handing back: the full verification once, only if the package's risk or the
-  project's rule calls for it;
+- the full verification once per tree, by whoever records it: before handing back if
+  the package's risk or the project's rule calls for it, unless a later step (a gate
+  before merge) runs it on the same tree; never a partial copy of it;
 - never the same verification twice on the same tree: record the tree hash with the
   result, and whoever comes next reuses it;
 - the integration pipeline is the authority for the merged result.
@@ -107,7 +108,8 @@ few `risk: none` items keeps everyone honest. The checker:
 - tries to make it fail: the negative case, the boundary, the concurrent caller, the
   migration run twice, the consumer that was not updated;
 - reuses the recorded verification when the tree hash matches, and runs only what was
-  not run;
+  not run; it never runs the full verification itself, which is either recorded or
+  still to come from a later step such as the gate before merge;
 - answers `PASS` or `SEND BACK` with findings, each as: where, what is wrong, what it
   causes, the fix, and what it breaks: an acceptance criterion, a section of the design
   or an invariant. A finding that breaks none of them is marked `beyond the package`.
