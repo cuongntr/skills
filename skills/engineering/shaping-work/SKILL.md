@@ -117,8 +117,10 @@ that can be blamed on it alone, a way back, nothing undecided. Then:
 - Point `reads` at sections, not whole documents. The implementer will explore the
   code on their own; what they cannot discover is which decision and which contract
   bind this package.
-- Prefer fewer, larger atoms to many small ones. Every package pays a fixed cost in
-  verification, review and integration.
+- Changes to one screen, command or module are one package, however many items the
+  request lists, and it takes the risk of its riskiest part. Split only where another
+  package needs one part first, or where parts in different places differ in risk.
+  Every package pays a full verification, a merge and its review.
 
 Check it mechanically before anyone reviews it:
 

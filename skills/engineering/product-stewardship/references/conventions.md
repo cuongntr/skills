@@ -142,14 +142,20 @@ one work item. It must be an *execution atom*:
 
 | Criterion | Meaning |
 |---|---|
-| One outcome | one observable result; its tests and docs travel with it |
+| One outcome | one observable result, or several on one screen, command or module; their tests and docs travel with them |
 | Attributable verification | checks whose failure can be blamed on this change alone |
 | A way back | a revert, a switch, or a named irreversible point with its decision |
 | Known enough | no open decision could change how it is built |
 
-Do not split by file, layer or line count. Split when one package would hold two
-outcomes that could be reviewed or reverted separately, such as a contract and its
-first consumer, or a schema change and its backfill.
+Do not split by file, layer, line count or number of acceptance criteria. Every
+package pays a full verification, a merge and the review its risk calls for. Changes
+to one screen, command or module are one package, however many items the request
+lists, and it takes the risk of its riskiest part. Split only where that buys
+something:
+
+- parts in different places differ in risk, such as a contract and its first
+  consumer, or a schema change and its backfill;
+- another package needs one part before the other can be done.
 
 Write each package in `plan.md` with these exact field names, so tools can read it:
 

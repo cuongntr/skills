@@ -7,6 +7,23 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.3.7 - 2026-12-18
+
+Fewer work packages for changes to one place. In `conventions.md` ("Work packages", shared by the three loops), in `shaping-work`'s `SKILL.md` under "The plan", and in the plan checklist of `shaping-work`'s `references/review.md`:
+- changes to one screen, command or module are one package, however many items the request lists, and the package takes the risk of its riskiest part;
+- a plan splits only where another package needs one part first, or where parts in different places differ in risk, such as a contract and its first consumer, or a schema change and its backfill;
+- not by file, layer, line count or number of acceptance criteria. Every package pays a full verification, a merge and the review its risk calls for;
+- the plan reviewer looks for one screen, command or module split over several packages, no longer for "two outcomes in one package".
+
+Why. In one project a feature of about 390 lines of interface changes on one page went out as seven packages, each with its own merge and gate run. The conventions said to split wherever two outcomes could be reviewed or reverted separately, which every small interface change can, and the plan reviewer was told to look for two outcomes in one package; "prefer fewer, larger atoms" could not outweigh both. Eval 18 of `shaping-work` asks for six small changes to the notes list of a small web app, all on one page. In four runs per version (Haiku and Opus, two each):
+- 12 of 12 assertions against 9 of 12 before;
+- before, three runs planned three packages besides the release, citing that each part could be reverted alone or built in parallel, and one reviewer asked to split a package because it held two outcomes;
+- after, both Opus runs planned one package and both Haiku runs two; no run wrote a design.
+
+A first wording ("split only where the parts differ in risk") led both Haiku runs to label the per-note tag query `auth`, split it out and write a design for it. A second kept the rule but left the reviewer's checklist as it was: one Haiku run split the page into four packages after its reviewer asked for it. Both are replaced by the text above.
+
+Eval 19 of `delivering-work` hands an implementer such a package (six criteria on one page, risk none). Every run on 0.3.6 said GO and built it as one package, so the SPLIT rule of `delivering-work` is unchanged; the case is kept as a regression check.
+
 ## 0.3.6 - 2026-12-17
 
 `shaping-work` weighs a request against the goal's evidence and the roadmap. In `SKILL.md`, "Challenge the premise first":

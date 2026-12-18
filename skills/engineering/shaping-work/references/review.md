@@ -46,8 +46,10 @@ Check substance, not the presence of sections. A section that says nothing fails
 **Plan**
 
 - Run `python3 scripts/work_items.py check <plan.md>`. A failure is a finding.
-- Is each package an execution atom? Look for two outcomes in one package, and for one
-  outcome split by layer or file.
+- Is each package an execution atom? Look for one screen, command or module split
+  over several packages, for one outcome split by layer or file, and for parts in
+  different places and of different risk held in one package. Several outcomes on one
+  screen, command or module are one package.
 - Does every acceptance criterion of the brief or PRD appear in some package?
 - Do the first packages produce something that runs end to end?
 - Is each `risk` label right? Read the code the package touches; a package that
