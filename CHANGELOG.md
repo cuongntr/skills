@@ -7,6 +7,19 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.3.8 - 2026-12-19
+
+`delivering-work` gives the skill itself to the agents it hands work to. In `SKILL.md`, after the rule that whoever checks must not be the context that wrote the change: when another agent implements or checks, its brief gives a path to `delivering-work`'s `SKILL.md` that the agent can open from where it works (usually the absolute path the coordinator loaded it from) and asks it to follow it; names the item, its function and what it leaves to others (the implementer does not merge or close, the checker does not change the code); and adds only what the skill cannot know, such as the working tree, the branch and this machine's commands. A brief does not restate the skill's rules.
+
+Why. In one project, none of the 19 implementer and checker sub-agents of a day's work read `delivering-work`; the coordinator retold its rules in each brief. For two features the briefs said one test per criterion at the cheapest layer, and the implementers wrote 4.6 and 3.4 tests per criterion. For a third, written after the coordinator's context was compacted, that line was gone, and the implementer wrote 11.1. The line in `references/verification.md` ("give it the item and this skill") sat in a reference a coordinator reads only when it verifies.
+
+Eval 20 of `delivering-work` asks a coordinator to write the brief for an implementer and for a checker of a four-criterion package, then gives each implementer brief to a fresh agent of the same model. In four runs per version (Haiku and Opus, two each):
+- the briefs: both Haiku coordinators retold the rules and gave no path to the skill before, and both gave it after. Both Opus coordinators already gave it before. Briefs were about half as long after (4.0k against 8.1k bytes a pair);
+- every implementer whose brief gave the path read `SKILL.md` (6 of 6); neither of the two without it did. Reading it did not make their context measurably larger;
+- the code: on the three assertions about the implementer's tree, 12 of 12 after against 10 of 12 before. The whole difference is one Haiku implementer that wrote 14 tests, two of them a second time against the query functions; the other, from a brief that retold the test rule, wrote 6. Every implementer, before and after, passed the project's tests and the hidden acceptance checks.
+
+What the eval does not show. In the project, the coordinator that gave no path was Opus, late in a long session after compaction; in the eval, Opus gave the path on both versions. Whether this text fixes that case will show in the next run of real work. The sentence against restating the rules was not tried on its own.
+
 ## 0.3.7 - 2026-12-18
 
 Fewer work packages for changes to one place. In `conventions.md` ("Work packages", shared by the three loops), in `shaping-work`'s `SKILL.md` under "The plan", and in the plan checklist of `shaping-work`'s `references/review.md`:

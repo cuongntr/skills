@@ -19,6 +19,14 @@ several:
 How your harness maps these to sessions, sub-agents or seats is its own business. The
 rule that does not bend: whoever checks must not be the context that wrote the change.
 
+When another agent implements or checks, its brief gives a path to this `SKILL.md` that
+the agent can open from where it works, usually the absolute path you loaded it from,
+and asks it to follow it; names the item, its function and what it leaves to others
+(the implementer does not merge or close, the checker does not change the code); and
+adds only what the skill cannot know: the working tree, the branch, this machine's
+commands. Do not restate the skill's rules in a brief: a copy drifts from the skill and
+goes stale when it changes.
+
 Read a reference when the step in hand needs it, not all of them up front:
 identifiers, the work-package format and file locations are in
 [references/conventions.md](references/conventions.md); the commands of the tracker
