@@ -70,6 +70,10 @@ In [`skills/productivity/`](skills/productivity/README.md). Empty for now.
 
 Do not install the Beads suite alongside the three loops: they use different identifiers, statuses and document layouts. To move a project over, remove the old skills (`npx skills remove -g feature-workflow reviewing-plan converting-plan-to-beads polishing-beads implementing-beads`, or delete their folders), install the plugin, and let `product-stewardship` take the repository over: the project keeps the identifiers it already has (its `references/adopting.md`).
 
+### UI skills from other authors
+
+This repository has no UI skills. [`docs/ui-skills.md`](docs/ui-skills.md) notes which ones from other authors to use for which job.
+
 ## Repository layout
 
 ```text
@@ -80,6 +84,7 @@ skills/
   tools/            authoring-workspace-protocol                            shipped
   in-progress/      skills being tried out                                  not shipped
   deprecated/       the Beads suite                                         not shipped
+docs/               notes that belong to no skill
 shared/             sources copied into the three-loops skills
 scripts/            sync_shared.py, check_skills.py, link-skills.sh
 tests/              tests for the shared scripts and the repository checks
