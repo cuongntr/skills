@@ -39,6 +39,10 @@ moving any document.
 
 Templates are in [templates/](templates/). Start from them; delete what does not apply.
 
+"On proposal" is for a change the owner has not yet seen. Folding back a feature writes
+what its accepted design listed without one; what the feature built beyond that list
+follows [references/closing.md](references/closing.md).
+
 ## Rules for this layer
 
 **Keep it small enough to stay true.** A living document nobody updates is worse than

@@ -35,6 +35,17 @@ true in its home. Then check the rest:
 | changed how to build, run or verify | `AGENTS.md`, within its budget |
 | changed what comes next | `docs/roadmap.md` |
 
+The owner accepted the design, and with it what its "What changes in the living docs"
+section lists: write that as it stands. What the feature built beyond that list, the
+owner has not seen:
+
+- when it only describes what the code now does and contradicts nothing in force (a rule
+  with the test that enforces it, a term), write it, and name it in the report as not in
+  the design;
+- when it contradicts a decision in force, an invariant or a boundary the overview
+  states, do not write it as true and do not change the decision. Put it to the owner in
+  the report: change the code, or replace the decision.
+
 Write the living docs in the product's own terms, as a description of the system now.
 Do not write "FEAT-012 added …"; history is in git and in the archived feature folder.
 
@@ -63,6 +74,8 @@ Report in a few lines:
 
 - what the product can do now that it could not before;
 - the local choices worth the owner knowing about, and every proposal still waiting for them;
+- what the fold-back wrote that the design did not list, and what it held back because it
+  contradicts something in force;
 - evidence still owed;
 - the causes recorded on items that were blocked or sent back, counted by label, and
   what was changed so the commonest one does not recur;
