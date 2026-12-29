@@ -1,6 +1,6 @@
 ---
 name: product-stewardship
-description: Set up and maintain the durable product layer of a repository that agents build over a long time - the product PRD (intent, goals, non-goals), glossary, architecture overview, invariants, decision register, roadmap and a small AGENTS.md. Use when starting a new product or repository, when taking over an existing repository to keep developing it, when asked to set up, restructure or clean up project docs or AGENTS.md, to record or revisit a decision, to check whether the product is still on course, to run a direction or context-health review, or when a finished feature must be folded back into the living docs.
+description: Set up and maintain the durable product layer of a repository that agents build over a long time - the product PRD (intent, goals, non-goals), glossary, architecture overview, invariants, decision register, roadmap and a small AGENTS.md. Use when starting a new product or repository, when taking over an existing repository to keep developing it, when asked to set up, restructure or clean up project docs or AGENTS.md, to record or revisit a decision, to check whether the product is still on course, to run a direction or context-health review, or to fold back into the living docs a feature that was closed without it.
 ---
 
 # Product Stewardship
@@ -130,7 +130,8 @@ used again.
 A feature is not closed when its last work item is. It is closed when the living set
 describes the product as it now is, in the product's own words, with what the feature
 made false deleted, and the feature's own documents set to `archived`. The steps are in
-`delivering-work`, in its `references/closing.md`; that is the one copy of them.
+[references/closing.md](references/closing.md), the same file `delivering-work` follows
+when it closes a feature.
 
 When asked to fold back a feature that was closed without this, follow those steps.
 Deleting is part of the job. If the living set only ever grows, it stops being read.

@@ -26,9 +26,8 @@ evidence without breaking anything that already points into the repository.
    log. Tell closed features from open ones by the tracker, not by the documents'
    status. Where a document and the code disagree, the code is what runs: describe the
    code, and list the disagreement for the owner.
-2. **Fold back the closed features one at a time** (`delivering-work`,
-   `references/closing.md`, steps 2 to 4). Read all of a feature's documents in full
-   first, its changes included: a rule can sit in any section, and an applied change
+2. **Fold back the closed features one at a time** ([closing.md](closing.md), steps 2
+   to 4). Read all of a feature's documents in full first, its changes included: a rule can sit in any section, and an applied change
    replaces what the design chose. Archive the feature only when the living set holds
    every rule, change and term it carries: give each of its documents frontmatter with
    `status: archived` and change nothing else in them. Nobody reads an archived document
