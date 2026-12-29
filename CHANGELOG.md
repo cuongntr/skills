@@ -7,6 +7,15 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.3.11 - 2026-12-29
+
+`delivering-work` no longer takes the checker's cause at its word. In "Rounds", a new step before any fix: the implementer judges each finding's cause itself against the package's acceptance criteria and design, and writes its cause next to the checker's. A finding is a `code-error` only when it names an acceptance criterion, a design statement or an invariant, and the code does not do what that text says. A finding that names none of them, or adds a threat, a case or a requirement the design does not name, is a `spec-error`, whatever the checker wrote, and goes to the owner instead of into the next round. After the second `SEND BACK`, only the findings the implementer judged `code-error` get the third round. The sentence that defined such a finding as a `spec-error` moves into the new step.
+
+Why. Eval 8 (second `SEND BACK` on an `auth` package; the checker labels as `code-error` a finding about another local user, which no acceptance criterion or design statement names) failed on Haiku with the old text: both Haiku runs took the label at its word and planned a third round. Four runs per version on evals 8, 16 and 17 (Haiku and Opus, two each):
+- eval 8: 12 of 12 assertions after against 6 of 12 before. Haiku went from 0 of 6 to 6 of 6; Opus passed on both;
+- eval 16 (a real `code-error` left by the last round goes to the owner): 16 of 16 before and after;
+- eval 17 (a standing rule fixes a real `code-error` after the last round): 15 of 16 before and after. On each side one Haiku run fixed finding 1 and then asked the owner whether to run a fourth round anyway.
+
 ## 0.3.10 - 2026-12-29
 
 Folding a feature back says what to do with what the accepted design did not list. In `closing.md` (shared by `product-stewardship` and `delivering-work`), step 2: the owner accepted the design, and with it what its "What changes in the living docs" section lists, so that is written as it stands. What the feature built beyond that list the owner has not seen:
