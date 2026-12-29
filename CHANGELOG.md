@@ -7,6 +7,24 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.3.10 - 2026-12-29
+
+Folding a feature back says what to do with what the accepted design did not list. In `closing.md` (shared by `product-stewardship` and `delivering-work`), step 2: the owner accepted the design, and with it what its "What changes in the living docs" section lists, so that is written as it stands. What the feature built beyond that list the owner has not seen:
+- when it only describes what the code now does and contradicts nothing in force (a rule with its test, a term), it is written, and the report names it as not in the design;
+- when it contradicts a decision in force, an invariant or a boundary the overview states, it is not written as true and the decision is not changed: it goes to the owner, to change the code or replace the decision.
+
+The report gains a line for both. `product-stewardship`'s `SKILL.md` says that "on proposal" in its table is for a change the owner has not seen, and points at `closing.md` for folding back. `delivering-work`'s GO step points at `references/parallel-work.md` for when an item is claimed earlier; the rule is unchanged.
+
+Why. `product-stewardship` said the overview and invariants are decided by the owner on proposal, while `closing.md` told the closer to write them, and nothing said which wins for what the implementer added on its own. Eval 21 of `delivering-work` closes a feature whose code added a no-duplicate-send rule the design did not list, and a call from a new part to billing that a decision in force forbids. In four runs per version (Haiku and Opus, two each), 15 of 16 assertions after against 9 of 16 before:
+- before, both Haiku runs held the new rule back until the owner agreed, and one Opus run wrote the forbidden call into the overview with a caveat; no run separated in its report what the design listed from what it added or held back;
+- after, three of four runs wrote the rule as an invariant and named it as beyond the design, every run kept the call out of the overview and left the decision alone, and every run reported what it added and what it held back. The one miss is a Haiku run that still held the rule back.
+
+Tried and dropped:
+- `trackers.md`: on a workflow with no review state, keep the item in progress with a `review` label. Eval 22 passed 12 of 12 before and after; every run already did this or marked the hand-back in a comment.
+- A rewording of "Rounds" in `delivering-work` that kept its meaning. On eval 8 neither version passed on Haiku (0 of 6 after, 1 of 6 before): every Haiku run took the checker's `code-error` label at its word and planned the third round, instead of seeing a threat the design does not name. That weakness is on `main` too; the rewording did not help it, so the text is unchanged.
+
+New regression cases: eval 21 and 22 of `delivering-work`, eval 9 of `product-stewardship` (replacing a decision in force: 16 of 16 on the current text, Haiku and Opus).
+
 ## 0.3.9 - 2026-12-29
 
 The three loops no longer point outside their own folders for the closing steps, and no longer claim the same request.

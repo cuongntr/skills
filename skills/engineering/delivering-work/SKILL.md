@@ -66,7 +66,8 @@ without your change) and the **way back** (how this is undone, or the named poin
 which it cannot be). Then decide:
 
 - **GO**: you can state all three, nothing is undecided, the dependencies are done.
-  Set the item to `doing` before the first change.
+  Set the item to `doing` before the first change; when other items are in progress at
+  the same time, it was claimed earlier ([references/parallel-work.md](references/parallel-work.md)).
 - **SPLIT**: the package holds two outcomes that can be verified and reverted
   separately, and the design is settled. Propose the split in the plan (two packages in
   the fixed format), have whoever accepts work agree, publish the new items, then
