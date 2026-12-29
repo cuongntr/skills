@@ -4,7 +4,7 @@ Skills for building and steering a software product. Shipped in the plugin.
 
 ## The three loops
 
-Three skills that work as one system, at three time scales. They share `conventions.md`, `trackers.md` and two scripts, copied in from `shared/`.
+Three skills that work as one system, at three time scales. Install the three together: each hands work to the others by name. They carry copies of files kept in `shared/`: all three carry `conventions.md`; `shaping-work` and `delivering-work` carry `trackers.md` and `scripts/work_items.py`; `product-stewardship` and `delivering-work` carry `closing.md`, the steps for folding a feature back into the living docs.
 
 ```text
 product-stewardship ── living docs ──▶ shaping-work ── work items ──▶ delivering-work

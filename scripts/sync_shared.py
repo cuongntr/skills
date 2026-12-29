@@ -18,6 +18,7 @@ SKILLS = ["product-stewardship", "shaping-work", "delivering-work"]
 # shared path -> (path inside each skill, skills that receive it)
 MAP = {
     "shared/conventions.md": ("references/conventions.md", SKILLS),
+    "shared/closing.md": ("references/closing.md", ["product-stewardship", "delivering-work"]),
     "shared/trackers.md": ("references/trackers.md", ["shaping-work", "delivering-work"]),
     "shared/scripts/work_items.py": ("scripts/work_items.py", ["shaping-work", "delivering-work"]),
 }

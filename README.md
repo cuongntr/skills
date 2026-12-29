@@ -17,7 +17,7 @@ On Claude Code 2.1.275 or later, in a session: `/plugin install cuongntr-skills 
 
 ```bash
 npx skills add cuongntr/skills/skills/engineering -g    # one bucket
-npx skills add cuongntr/skills -g -s shaping-work        # or name the skills
+npx skills add cuongntr/skills -g -s product-stewardship -s shaping-work -s delivering-work   # or name the skills
 npx skills update -g          # later, to pick up changes
 ```
 
@@ -31,7 +31,7 @@ Skills are grouped into buckets under `skills/`. Each bucket has a README listin
 
 In [`skills/engineering/`](skills/engineering/README.md).
 
-**The three loops**: one system at three time scales. Harness-neutral, model-neutral and tracker-neutral (Beads, Jira, Plane, another tracker, or a markdown file: see `shared/trackers.md`). In a new repository, or one you take over, start with `product-stewardship`.
+**The three loops**: one system at three time scales. Harness-neutral, model-neutral and tracker-neutral (Beads, Jira, Plane, another tracker, or a markdown file: see `shared/trackers.md`). Install the three together: each hands work to the others by name. In a new repository, or one you take over, start with `product-stewardship`.
 
 | Skill | Loop | Purpose |
 | --- | --- | --- |

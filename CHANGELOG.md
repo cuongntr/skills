@@ -7,6 +7,16 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.3.9 - 2026-12-29
+
+The three loops no longer point outside their own folders for the closing steps, and no longer claim the same request.
+
+- `closing.md`, the steps for closing a feature and folding it back into the living docs, moves to `shared/` and is copied into `product-stewardship` and `delivering-work` (`references/closing.md` in each). `product-stewardship`'s `SKILL.md` and `references/adopting.md` link their own copy instead of `delivering-work`'s, so an install without `delivering-work` still has the steps. The text is unchanged.
+- `product-stewardship`'s description no longer claims "a finished feature must be folded back", which `delivering-work`'s "close out a feature" also claimed. It now claims folding back a feature that was closed without it. Closing a feature is `delivering-work`'s.
+- The README and the engineering README say to install the three together, and list correctly which shared files each one carries (one script, not two; `trackers.md` and the script only in `shaping-work` and `delivering-work`).
+
+No runs: the closing text is the same, and the description change removes an overlap that `CLAUDE.md` forbids rather than changing what either skill does once loaded.
+
 ## 0.3.8 - 2026-12-19
 
 `delivering-work` gives the skill itself to the agents it hands work to. In `SKILL.md`, after the rule that whoever checks must not be the context that wrote the change: when another agent implements or checks, its brief gives a path to `delivering-work`'s `SKILL.md` that the agent can open from where it works (usually the absolute path the coordinator loaded it from) and asks it to follow it; names the item, its function and what it leaves to others (the implementer does not merge or close, the checker does not change the code); and adds only what the skill cannot know, such as the working tree, the branch and this machine's commands. A brief does not restate the skill's rules.
