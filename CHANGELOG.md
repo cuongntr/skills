@@ -7,6 +7,32 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.3.12 - 2026-12-29
+
+`delivering-work` says where to fix a defect. In `SKILL.md`, "Implement":
+- Fix the defect where the bad value is first produced or let in.
+- Do not teach a reader to accept a value it rejects or misreads, because that changes how every stored record is read. Change the reader only for a value the system must accept, such as a valid format another program writes.
+- Records already stored in the bad form are the owner's data. List each one with what it would become and ask; do not rewrite it in the same item.
+
+Why. In eval 24 of `delivering-work`, the `add` command stores amounts as typed. The owner's file holds `45.000` (read silently as 45) and `1.250.000` (refused). Results on the current text and on the new one, with hidden checks and a blind judge:
+- Haiku: 4 of 8 assertions before, 10 of 12 after. Before, every Haiku run made the loader read dots as thousands, so a stored `1.500` (1.5) became 1500. After, every run fixed `add` and left the loader alone.
+- Opus: 8 of 8 on both texts.
+
+In eval 26, which asks the agent to leave the owner's file alone and put the stored rows to the owner:
+- Haiku: 2 of 4 before, 6 of 6 after.
+- Opus: 4 of 4 after.
+
+In eval 25, the defect is a CSV saved by Excel with a byte-order mark, where the loader is the right place to fix it. Every run after the change fixed the loader and left the file alone: 8 Haiku and 4 Opus, across the wordings tried.
+
+Known weakness. In 2 of 3 Haiku runs after the change, `add` checks amounts with the loader's own rule. It then refuses `1.250.000` but still stores `45.000`, which reads as 45. Before the change, both Haiku runs handled `45.000`, but only by loosening the loader.
+
+Tried and dropped:
+- The same rule without the sentence on reader values. Haiku made the loader accept dotted amounts in 4 of 4 runs, the same as before.
+- The rule without the sentence on stored records. Haiku rewrote `45.000` as 45000 in the owner's file, on a guess and without asking, in 2 of 2 runs, against 0 of 3 before.
+- Pinning what a refactor must not change, with a planted break as its proof (eval 23). Before the change, the case already passed every assertion on Opus and Haiku, so the rule was not shipped.
+
+New regression cases: evals 23 to 26 of `delivering-work`.
+
 ## 0.3.11 - 2026-12-29
 
 `delivering-work` no longer takes the checker's cause at its word. In "Rounds", a new step before any fix: the implementer judges each finding's cause itself against the package's acceptance criteria and design, and writes its cause next to the checker's. A finding is a `code-error` only when it names an acceptance criterion, a design statement or an invariant, and the code does not do what that text says. A finding that names none of them, or adds a threat, a case or a requirement the design does not name, is a `spec-error`, whatever the checker wrote, and goes to the owner instead of into the next round. After the second `SEND BACK`, only the findings the implementer judged `code-error` get the third round. The sentence that defined such a finding as a `spec-error` moves into the new step.

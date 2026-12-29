@@ -90,6 +90,13 @@ plus one for an invariant the change could break, and no second test of the same
 behaviour at another layer ("How many tests" in
 [references/verification.md](references/verification.md)).
 
+When the item is a defect, find where the bad value is first produced or let in, and
+fix it there. Do not teach a reader to accept a value it rejects or misreads: that
+changes how every stored record is read, the correct ones included. Change the reader
+only when the value is one the system must accept, such as a valid format another
+program writes. Records already stored in the bad form are the owner's data: list them
+with what each would become and ask; do not rewrite them in this item.
+
 ## Verify in proportion to risk
 
 The tiers, and which one a package gets from its `risk`, are in
