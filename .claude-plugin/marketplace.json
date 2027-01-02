@@ -9,7 +9,7 @@
     {
       "name": "cuongntr-skills",
       "source": "./",
-      "description": "The three loops (product stewardship, shaping work, delivering work), architecture premise audit, and workspace protocol authoring.",
+      "description": "The three loops (product stewardship, shaping work, delivering work) and workspace protocol authoring.",
       "category": "engineering",
       "keywords": ["skills", "product", "planning", "delivery", "architecture"]
     }

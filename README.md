@@ -45,12 +45,6 @@ product-stewardship ── living docs ──▶ shaping-work ── work items 
         └──────────────── fold the finished feature back ──────────────────┘
 ```
 
-**Audits**
-
-| Skill | Purpose |
-| --- | --- |
-| [`architecture-premise-audit`](skills/engineering/architecture-premise-audit/) | Test whether a project is built around the right system archetype. |
-
 ### Tools
 
 In [`skills/tools/`](skills/tools/README.md). Each is useful only if you use that tool.
@@ -78,8 +72,7 @@ This repository has no UI skills. [`docs/ui-skills.md`](docs/ui-skills.md) notes
 
 ```text
 skills/
-  engineering/      product-stewardship, shaping-work, delivering-work,
-                    architecture-premise-audit                              shipped
+  engineering/      product-stewardship, shaping-work, delivering-work         shipped
   productivity/     (empty)                                                 shipped
   tools/            authoring-workspace-protocol                            shipped
   in-progress/      skills being tried out                                  not shipped

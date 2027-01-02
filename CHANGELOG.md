@@ -7,6 +7,12 @@ Versions follow [semver](https://semver.org/). A change is **breaking** when it 
 
 The version lives in `.claude-plugin/plugin.json`. Each release is a git tag `vX.Y.Z` on `main`.
 
+## 0.4.0 - 2027-01-02
+
+**Breaking.** `architecture-premise-audit` is removed, not moved to `deprecated/`, and nothing replaces it. Its owner does not need it, and it had no evals to show that it helps. If you installed it with `npx skills add`, remove it with `npx skills remove -g architecture-premise-audit`. The last version that carries it is 0.3.12.
+
+The direction review in `product-stewardship` pointed to it when the answers show a problem in the foundation. It now says to put the foundation to the owner as a decision.
+
 ## 0.3.12 - 2026-12-29
 
 `delivering-work` says where to fix a defect. In `SKILL.md`, "Implement":

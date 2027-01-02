@@ -8,7 +8,7 @@ Every skill sits exactly one level deep: `skills/<bucket>/<skill>/`. No nested g
 
 Shipped buckets (the skills in them are **promoted** and ship in the plugin):
 
-- `engineering/`: building and steering a software product, including the three loops and audits.
+- `engineering/`: building and steering a software product, including the three loops.
 - `productivity/`: non-code work such as writing, planning and communication.
 - `tools/`: skills bound to one tool or platform, useful only to people who use it.
 

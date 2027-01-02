@@ -27,8 +27,8 @@ can. A reviewer that shares the builder's habits shares its blind spots.
 - Which invariants are listed as `not enforced yet`? Which were broken and by what?
 - Where does the code contradict the architecture overview? Decide per case which one is
   wrong.
-- If the answers point at the foundation rather than at details, ask for a full premise
-  audit (`architecture-premise-audit`, where installed) instead of patching.
+- If the answers point at the foundation rather than at details, put the foundation to
+  the owner as a decision instead of patching.
 
 ## 3. Do the living docs still tell the truth?
 
